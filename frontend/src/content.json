@@ -7,14 +7,45 @@
   "intro": "I analyse business challenges, connect insights across people, processes and data, and translate them into practical recommendations.",
   "photo": "",
   "resume": "",
-  "linkedin": "https://www.linkedin.com/in/nikhiltiwaridotin/",
-  "github": "https://github.com/Nikhiltiwaridotin/",
+  "motion": "Standard",
+  "photoX": 50,
+  "photoPosition": 50,
+  "photoZoom": 100,
+  "logo": "/media/ddc5b73d-afe1-4c83-8b74-cd8936f82a5d.webp",
+  "share": "",
+  "location": "Lucknow, India",
+  "socials": [
+    {
+      "title": "LinkedIn",
+      "link": "https://www.linkedin.com/in/nikhiltiwaridotin/",
+      "enabled": true
+    },
+    {
+      "title": "GitHub",
+      "link": "https://github.com/Nikhiltiwaridotin/",
+      "enabled": true
+    },
+    {
+      "title": "Instagram",
+      "link": "https://www.instagram.com/nikhiltiwari.in/",
+      "enabled": true
+    },
+    {
+      "title": "Facebook",
+      "link": "https://www.facebook.com/nikhiltiwari.in",
+      "enabled": true
+    }
+  ],
+  "educationList": [
+    {
+      "title": "B.Com (Hons.)",
+      "text": "2024–2027 · Amity University, Lucknow"
+    }
+  ],
   "email": "",
   "contact": "I’d love to discuss business consulting opportunities, process improvement and the challenges your team is working through.",
   "seoTitle": "Nikhil Tiwari | Business Consulting & Analysis",
   "description": "Explore how Nikhil Tiwari approaches business consulting, operational problems and process improvement through business analysis.",
-  "education": "B.Com (Hons.)",
-  "university": "2024–2027 · Amity University, Lucknow",
   "about": "I’m studying commerce and working towards a career in business analysis and consulting. I’m especially interested in the point where a business strategy meets the daily decisions of a team.\n\nWhen a process slows down, I start by asking who needs what information to move forward. Then I look for evidence in the data and consider which change the team could realistically adopt.",
   "experience": [
     {
@@ -22,7 +53,7 @@
       "text": "I studied processes across departments, identified coordination gaps and prepared business requirements for CRM planning.",
       "link": "",
       "venture": false,
-      "caseSlug": "rbsc-solar"
+      "caseSlug": "rbscsolar.in"
     },
     {
       "title": "ProbFixora",
@@ -64,6 +95,11 @@
     {
       "slug": "rbsc-solar",
       "title": "RBSC Solar",
+      "featured": false,
+      "date": "",
+      "tools": "",
+      "links": [],
+      "kind": "Case study",
       "type": "Process analysis",
       "intro": "From coordination gaps to CRM requirements",
       "body": [
@@ -88,20 +124,20 @@
           "text": "The work described here covers analysis and planning. Deployment and performance improvements have not been verified."
         }
       ],
-      "kind": "Case study",
+      "link": "",
+      "pdf": "",
       "image": "",
       "alt": "",
-      "pdf": "",
-      "link": "",
-      "draft": false,
-      "featured": false,
-      "date": "",
-      "tools": "",
-      "links": []
+      "draft": false
     },
     {
       "slug": "probfixora",
       "title": "ProbFixora",
+      "featured": false,
+      "date": "",
+      "tools": "",
+      "links": [],
+      "kind": "Case study",
       "type": "Independent initiative",
       "intro": "Exploring where technology can help a business",
       "body": [
@@ -122,20 +158,20 @@
           "text": "This describes my approach to the initiative. It does not claim client engagements or measured results."
         }
       ],
-      "kind": "Case study",
+      "link": "",
+      "pdf": "",
       "image": "",
       "alt": "",
-      "pdf": "",
-      "link": "",
-      "draft": false,
-      "featured": false,
-      "date": "",
-      "tools": "",
-      "links": []
+      "draft": false
     },
     {
       "slug": "commerce",
       "title": "E-commerce analysis",
+      "featured": true,
+      "date": "",
+      "tools": "",
+      "links": [],
+      "kind": "Project",
       "type": "Business data",
       "intro": "Why can sales fall when order volume rises?",
       "body": [
@@ -156,20 +192,20 @@
           "text": "I would compare equivalent periods and check how returns are recorded before recommending a change. This is an illustrative analysis plan. No particular sales trend is claimed."
         }
       ],
-      "kind": "Project",
+      "link": "",
+      "pdf": "",
       "image": "",
       "alt": "",
-      "pdf": "",
-      "link": "",
-      "draft": false,
-      "featured": true,
-      "date": "",
-      "tools": "",
-      "links": []
+      "draft": false
     },
     {
       "slug": "power-bi",
       "title": "Performance dashboards",
+      "featured": true,
+      "date": "",
+      "tools": "",
+      "links": [],
+      "kind": "Project",
       "type": "Power BI",
       "intro": "Which comparisons help a manager spot a change?",
       "body": [
@@ -190,20 +226,20 @@
           "text": "These are design and review principles. The underlying data and dashboard findings are not presented here."
         }
       ],
-      "kind": "Project",
+      "link": "",
+      "pdf": "",
       "image": "",
       "alt": "",
-      "pdf": "",
-      "link": "",
-      "draft": false,
-      "featured": true,
-      "date": "",
-      "tools": "",
-      "links": []
+      "draft": false
     },
     {
       "slug": "sql",
       "title": "Querying business data",
+      "featured": true,
+      "date": "",
+      "tools": "",
+      "links": [],
+      "kind": "Project",
       "type": "SQL",
       "intro": "How can grouped totals be checked against the source?",
       "body": [
@@ -224,51 +260,11 @@
           "text": "This example explains how I would check a query. A specific dataset, query output and business recommendation are not documented here."
         }
       ],
-      "kind": "Project",
+      "link": "",
+      "pdf": "",
       "image": "",
       "alt": "",
-      "pdf": "",
-      "link": "",
-      "draft": false,
-      "featured": true,
-      "date": "",
-      "tools": "",
-      "links": []
-    }
-  ],
-  "motion": "Standard",
-  "photoPosition": 50,
-  "photoX": 50,
-  "photoZoom": 100,
-  "share": "",
-  "logo": "",
-  "location": "Lucknow, India",
-  "educationList": [
-    {
-      "title": "B.Com (Hons.)",
-      "text": "2024–2027 · Amity University, Lucknow"
-    }
-  ],
-  "socials": [
-    {
-      "title": "LinkedIn",
-      "link": "https://www.linkedin.com/in/nikhiltiwaridotin/",
-      "enabled": true
-    },
-    {
-      "title": "GitHub",
-      "link": "https://github.com/Nikhiltiwaridotin/",
-      "enabled": true
-    },
-    {
-      "title": "Instagram",
-      "link": "https://www.instagram.com/nikhiltiwari.in/",
-      "enabled": true
-    },
-    {
-      "title": "Facebook",
-      "link": "https://www.facebook.com/nikhiltiwari.in",
-      "enabled": true
+      "draft": false
     }
   ]
 }
