@@ -1,0 +1,16 @@
+---
+const {item:x,index}=Astro.props
+const path='/work/'+x.slug+'/'
+---
+<div class="project"><div><small>{x.kind} · {x.type}</small><h3>{x.title}</h3><p>{x.intro}</p>
+<div class="actions"><a class="rowLink" href={path}>Read {x.kind.toLowerCase()} →</a>{x.link&&<a href={x.link}>Open project ↗</a>}</div></div>
+<a class="cover" href={x.link||path} aria-label={'Open '+x.title}>{x.image?<img src={x.image} loading="lazy" alt={x.alt}/>:<svg viewBox="0 0 480 270" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+{Array.from({length:26},(_,i)=>index%3===0?
+ <ellipse cx={395-i*2} cy={135+i} rx={158-3*i} ry={200-i*4} transform={'rotate('+(i*3)+' 395 135)'}/>:
+ index%3===1?<path d={'M'+(155+i*10)+' 300 L'+(320+i*9)+' '+(54-i*5)+' L'+(580+i*5)+' 210'}/>:
+ <path d={'M165 320 Q'+(172+i*8)+' '+(38-i*3)+' 345 '+(128-i*6)+' T560 0'}/>)}
+</g>
+<text x="35" y="147" fill="currentColor" font-family="Source Serif 4 Variable,serif" font-style="italic" font-size="104" letter-spacing="-7">{String(index+1).padStart(2,'0')}</text>
+<text x="42" y="192" fill="currentColor" font-size="14" letter-spacing="2">{x.kind.toUpperCase()}</text>
+</svg>}</a></div>

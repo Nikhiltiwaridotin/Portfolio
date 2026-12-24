@@ -1,0 +1,9 @@
+---
+import Layout from '../Layout.astro'
+import {resume,site} from '../work'
+---
+<Layout title={'Résumé | '+site.name} description={site.description}>
+<article><small>{site.focus}</small><h1>{site.name}</h1>
+<div class="actions"><a class="btn" href={resume} download>Download résumé (PDF) ↓</a><a href={resume}>Open PDF ↗</a></div>
+<object data={resume} type="application/pdf" aria-label="Résumé PDF"><a href={resume}>Read résumé</a></object></article>
+</Layout>

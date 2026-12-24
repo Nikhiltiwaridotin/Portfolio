@@ -1,0 +1,24 @@
+---
+const steps=[
+['Understand','What changed in the last six months?','I’d ask customer support and operations how they define churn, which customers are leaving and when they first noticed a change.'],
+['Hypothesise','Which explanations could we test?','A longer onboarding process, slow support or a pricing change could each explain churn. I’d write down what evidence would support or contradict each one.'],
+['Investigate','What evidence would separate those explanations?','I’d request anonymised renewal dates, onboarding milestones, support response times and plan changes. Then I’d compare similar customers who stayed and left.'],
+['Diagnose','Is the pattern consistent across groups?','If churn clusters among customers with delayed onboarding, I’d check whether that pattern holds across plans and start dates. I’d ask departing customers what caused them to leave.'],
+['Recommend','Which change is worth testing?','If the evidence points to onboarding delays, I’d propose a small pilot with one accountable owner and a scheduled check-in for each new customer.'],
+['Evaluate','Did the change help customers stay?','I’d compare renewal rates against a similar group over the same period, while tracking onboarding time and support workload. That would inform whether to expand the pilot.']
+]
+---
+<section id="review">
+<small>My approach</small>
+<h2>From questions to <em>recommendations.</em></h2>
+<div class="steps">{steps.map(([name],i)=><button aria-pressed={i===0?'true':'false'} aria-controls={'step'+i}><span>0{i+1}</span>{name}</button>)}</div>
+<div class="walk"><div><small>Illustrative brief</small><h3>Why are more customers leaving?</h3></div>
+<div>{steps.map(([,title,copy],i)=><div id={'step'+i} hidden={i!==0}><h3>{title}</h3><p>{copy}</p></div>)}</div></div>
+</section>
+<script>
+const buttons=document.querySelectorAll<HTMLButtonElement>('.steps button')
+buttons.forEach(btn=>btn.onclick=()=>buttons.forEach(b=>{
+ b.setAttribute('aria-pressed',String(b===btn))
+ document.getElementById(b.getAttribute('aria-controls')!)!.hidden=b!==btn
+}))
+</script>

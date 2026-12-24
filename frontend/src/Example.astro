@@ -1,0 +1,32 @@
+<section class="lab" aria-labelledby="scenario">
+<div>
+<small>Interactive example · Sample data</small>
+<h2 id="scenario">More orders.<br/><em>Less revenue?</em></h2>
+<p>A store usually takes 100 orders at ₹1,000 each. Change either number to see why I’d check basket size before celebrating an increase in orders.</p>
+<button type="button" id="reset">Reset example ↺</button>
+</div>
+<div class="calculator">
+<label>Orders <output id="count">120</output><input id="orders" type="range" min="50" max="150" value="120"/></label>
+<label>Average order value <output id="value">₹800</output><input id="basket" type="range" min="500" max="1500" step="25" value="800"/></label>
+<div class="result" aria-live="polite"><small>Revenue</small><strong id="revenue">₹96,000</strong><span id="change">4% below baseline</span></div>
+<p id="insight">Smaller baskets outweigh the extra orders. I’d check discounting and product mix first.</p>
+</div></section>
+<script>
+const orders=document.querySelector<HTMLInputElement>('#orders')!
+const basket=document.querySelector<HTMLInputElement>('#basket')!
+const show=(id:string,s:string)=>document.getElementById(id)!.textContent=s
+const money=(n:number)=>'₹'+n.toLocaleString('en-IN')
+function update(){
+ const a=orders.valueAsNumber,b=basket.valueAsNumber,total=a*b
+ show('count',String(a));show('value',money(b));show('revenue',money(total))
+ show('change',total===100000?'At baseline':Math.abs(total-100000)/1000+'% '+(total>100000?'above':'below')+' baseline')
+ show('insight',a>100&&total<100000?'Smaller baskets outweigh the extra orders. I’d check discounting and product mix first.':
+ a<100&&total>100000?'Larger baskets offset fewer orders. I’d check whether a few large purchases are driving the gain.':
+ total===100000?'Revenue is unchanged. I’d compare fulfilment costs before assuming profit stayed flat.':
+ total>100000?'Revenue is up. I’d check gross margin next to see whether the extra sales were profitable.':
+ a<100?'Order volume fell. I’d compare traffic and conversion rates to understand why.':'I’d check whether lower prices or fewer items per order reduced basket size.')
+}
+orders.oninput=basket.oninput=update
+document.querySelector('#reset')!.addEventListener('click',()=>{orders.value='120';basket.value='800';update()})
+update()
+</script>

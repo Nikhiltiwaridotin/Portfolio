@@ -1,0 +1,44 @@
+---
+import Project from '../Project.astro'
+import Clarity from '../Clarity.astro'
+import Review from '../Review.astro'
+import Layout from '../Layout.astro'
+import {work,linkedin,site} from '../work'
+const projects=work.filter(x=>x.featured&&x.kind!=='Insight')
+const insights=work.filter(x=>x.kind==='Insight')
+const venture=site.experience.find(x=>x.venture)
+const cases=new Set(work.map(x=>x.slug))
+---
+<Layout title={site.seoTitle} description={site.description}>
+<div class="hero">
+<div class="intro"><small>{site.focus}</small>
+<h1>{site.name}<span>.</span></h1>
+<p class="lead">{site.headline} <em>{site.accent}</em></p>
+<p>{site.intro}</p>
+<div class="actions"><a class="btn" href="#work">Explore projects <span>↓</span></a>{site.resume?<a href="/resume/">View résumé ↓</a>:linkedin&&<a href={linkedin}>LinkedIn ↗</a>}</div>
+</div><Clarity/></div>
+<Review/>
+<section id="work">
+<div class="sectionTitle"><h2>Projects<span>.</span></h2></div>
+{projects.map((x,i)=><Project item={x} index={i}/>)}
+{!projects.length&&<a href="#experience">Explore my experience ↓</a>}
+</section>
+
+<section id="experience" class="split"><h2>Experience<span>.</span></h2>
+<div>{site.experience.filter(x=>x!==venture).map(x=><div class="entry"><h3>{x.title}</h3><p>{x.text}</p>
+{cases.has(x.caseSlug)&&<a href={'/work/'+x.caseSlug+'/'}>Read the case study →</a>}
+{x.link&&<a href={x.link}>Visit website ↗</a>}</div>)}</div></section>
+{venture&&<section class="venture split"><div>{site.logo&&<img src={site.logo} alt=""/>}<small>What I’m building</small><h2>{venture.title}</h2></div><div><p>{venture.text}</p>
+<div class="actions">{venture.link&&<a href={venture.link}>Visit {venture.title} ↗</a>}{cases.has(venture.caseSlug)&&<a href={'/work/'+venture.caseSlug+'/'}>My approach →</a>}</div></div></section>}
+<section id="about" class="split"><div><h2>About me</h2>{site.photo&&<div class="portraitFrame"><img class="portrait" loading="lazy" src={site.photo} alt={site.name} style={{objectPosition:site.photoX+'% '+site.photoPosition+'%',transform:'scale('+site.photoZoom/100+')',transformOrigin:site.photoX+'% '+site.photoPosition+'%'}}/></div>}</div><div><p>{site.about}</p>{site.educationList.map(x=><div class="education"><small>{x.text}</small><h3>{x.title}</h3></div>)}</div></section>
+<section id="skills" class="split"><h2>Skills</h2><div>{site.capabilities.map(x=><div class="entry"><h3>{x.title}</h3><p>{x.text}</p></div>)}<dl>{site.skills.map(x=><div><dt>{x.title}</dt><dd>{x.level}</dd></div>)}</dl>
+{site.resume&&<a href="/resume/">View résumé ↗</a>}</div></section>
+{insights.length>0&&<section id="insights"><h2>Insights</h2>{insights.map((x,i)=><Project item={x} index={i}/>)}</section>}
+<section id="contact" class="split"><h2>Get in touch</h2><div><p>{site.contact}</p>{site.email&&<p><a href={"mailto:"+site.email}>{site.email}</a></p>}{linkedin&&<a class="btn" href={linkedin}>Connect on LinkedIn ↗</a>}
+{site.email && <form data-address={site.email}>
+<label>Name<input required name="name" maxlength="100"/></label>
+<label>Email<input required name="email" type="email" maxlength="254"/></label>
+<label>Message<textarea required name="message" maxlength="3000"></textarea></label>
+<button class="btn">Open email draft →</button><p role="status">Review and send from your email app.</p></form>}</div></section>
+<script is:inline src="/contact.js" defer></script>
+</Layout>
