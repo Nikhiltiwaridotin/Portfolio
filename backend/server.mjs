@@ -1,3 +1,4 @@
+import {upgrade} from '../frontend/src/upgrade.mjs'
 import {authorize,studioPost} from './auth.mjs'
 import {publish} from './publish.mjs'
 import {archive,backup,restore} from './archive.mjs'
@@ -32,9 +33,9 @@ const schema=z.object({
  motion:z.enum(['Standard','Gentle','Off']),photoX:z.number().min(0).max(100),photoPosition:z.number().min(0).max(100),photoZoom:z.number().min(100).max(200),
  logo:image,share:image,location:z.string(),socials:z.object({title:text,link,enabled:z.boolean()}).array(),educationList:block.array(),email:z.string().email().or(z.literal('')),contact:text,
  seoTitle:text,description:text,about:text,
- experience:block.extend({link:optional,venture:z.boolean().default(false),caseSlug:z.string().default("")}).array(),capabilities:block.array(),skills:z.object({title:text,level:text}).array(),
+ experience:block.extend({role:z.string(),period:z.string(),link:optional,venture:z.boolean().default(false),caseSlug:z.string().default("")}).array(),capabilities:block.extend({more:z.string()}).array(),skills:z.object({title:text,level:text}).array(),
  work:z.object({slug:z.string().max(90).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/,'Use lowercase words separated by hyphens'),
- title:text,featured:z.boolean().default(true),date:z.string().default(''),tools:z.string().default(''),links:z.object({title:text,link}).array().default([]),kind:z.enum(['Case study','Project','Insight']),type:text,intro:text,body:block.array(),link:optional,pdf,image,alt:z.string().trim(),draft:z.literal(false)}).array()
+ title:text,featured:z.boolean().default(true),date:z.string().default(''),tools:z.string().default(''),links:z.object({title:text,link}).array().default([]),customKind:z.string().trim().max(60),kind:z.enum(['Case study','Project','Insight','Internship project','Custom']),type:text,intro:text,body:block.array(),link:optional,pdf,image,alt:z.string().trim(),draft:z.literal(false)}).array()
 })
 function prepare(data){
  const check=schema.safeParse({ ...data,socials:data.socials.filter(x=>x.enabled),work:data.work.filter(x=>x.draft===false&&!x.archived).map(x=>({...x,body:x.body.filter(b=>b.text.trim())}))})
@@ -47,6 +48,7 @@ function prepare(data){
  const used=new Set([site.resume,site.photo,site.logo,site.share])
  const slugs=new Set()
  for(const item of site.work){
+ if(item.kind==='Custom'&&!item.customKind)error('Add a custom format for '+item.title)
  if(slugs.has(item.slug))error('Duplicate URL: '+item.slug)
  slugs.add(item.slug)
  if(item.image&&!item.alt)error('Add an image description for '+item.title)
@@ -114,7 +116,7 @@ http.createServer(async(req,res)=>{
  return sendFile(res,'dist'+preview.slice(8)+(preview.endsWith('/')?'index.html':''))
  }
  if(path==='/')return sendFile(res,'backend/index.html')
- if(['/login.js','/panels.js','/studio.js','/studio.css'].includes(path))return sendFile(res,'backend'+path)
+ if(['/frames.js','/login.js','/panels.js','/studio.js','/studio.css'].includes(path))return sendFile(res,'backend'+path)
  if(path.startsWith('/media/')&&filename.test(path.slice(7)))return sendFile(res,filePath(path))
  }
  if(req.method!=='POST'||!studioPost(req,origin)){res.writeHead(403);return res.end()}
@@ -138,11 +140,11 @@ http.createServer(async(req,res)=>{
  const bytes=path==='/backup'?backup(JSON.parse(body),filePath):archive()
  res.setHeader('Content-Type','application/octet-stream');return res.end(bytes)
  }
- if(path==='/restore')return res.end(JSON.stringify(await restore(body,upload)))
- if(path==='/load')return res.end(fs.readFileSync(fs.existsSync(draft)?draft:root))
+ if(path==='/restore')return res.end(JSON.stringify(upgrade(await restore(body,upload))))
+ if(path==='/load')return res.end(JSON.stringify(upgrade(JSON.parse(fs.readFileSync(fs.existsSync(draft)?draft:root)))))
  if(path==='/pdf'||path==='/image')return res.end(JSON.stringify(await upload(body,path==='/pdf')))
  if(path!=='/save'&&path!=='/prepare')error('Unknown request')
- const data=JSON.parse(body)
+ const data=upgrade(JSON.parse(body))
  if(!Array.isArray(data.work))error('Invalid data')
  ready=false;write(draft,data)
  if(path==='/prepare'){prepare(data);ready=true}

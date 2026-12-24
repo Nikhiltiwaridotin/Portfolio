@@ -50,6 +50,10 @@ function file(parent,obj,key,label,pdf=false){
  const box=el(parent,'div')
  const show=()=>{
  box.replaceChildren()
+ if(!pdf){
+ const [w,h,ratio]=frames[key]
+ el(box,'small',ratio+' · '+w+' × '+h+' px')
+ }
  const input=el(el(box,'label',label+(pdf?' · PDF':' · JPG, PNG or WebP')+' · 15 MB max'),'input')
  input.type='file'
  input.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
@@ -59,11 +63,12 @@ function file(parent,obj,key,label,pdf=false){
  if(f.size>15*1024*1024)throw Error('Choose a file under 15 MB.')
  status('Processing upload…')
  obj[key]=await api(pdf?'pdf':'image',f)
+ if(key==='photo')Object.assign(data,{photoX:50,photoPosition:50,photoZoom:100})
  changed();show()
  })
- library(box,pdf,path=>{obj[key]=path;changed();show()})
+ library(box,pdf,path=>{obj[key]=path;if(key==='photo')Object.assign(data,{photoX:50,photoPosition:50,photoZoom:100});changed();show()})
  if(obj[key]){
- if(key==='photo')crop(box,obj[key]);else if(!pdf)el(box,'img').src=obj[key]
+ if(!pdf)frameEditor(box,obj,key,show)
  const tools=el(box,'div');tools.className='tools'
  const a=el(tools,'a','View file ↗')
  a.href=obj[key];a.target='_blank';a.rel='noopener'
@@ -113,7 +118,13 @@ let tabs={
  list(main,data.work,'project or case study',()=>({draft:true,featured:true,date:'',tools:'',links:[],kind:'Project',type:'',title:'',intro:'',slug:'',link:'',image:'',alt:'',pdf:'',body:['Business context','Problem','Data and method','Findings','Recommendations','Impact and limitations'].map(title=>({title,text:''}))}),(d,x)=>{
  field(d,x,'draft','Draft only · exclude from website','checkbox')
  field(d,x,'title','Title')
- field(d,x,'kind','Format',['Project','Case study','Insight'])
+ field(d,x,'kind','Format',['Project','Internship project','Case study','Insight','Custom'])
+ const select=d.lastElementChild.querySelector('select')
+ field(d,x,'customKind','Custom label (up to 60 characters)')
+ const custom=d.lastElementChild
+ custom.querySelector('input').maxLength=60
+ select.onchange=()=>{custom.hidden=select.value!=='Custom'}
+ select.onchange()
  field(d,x,'featured','Show in homepage projects','checkbox')
  field(d,x,'date','Project date')
  field(d,x,'tools','Tools used')
@@ -130,19 +141,21 @@ let tabs={
  })
  }],
  Résumé:['Résumé','Upload your own PDF. The preview and download use the same file. Removing the upload hides résumé links.',()=>file(main,data,'resume','Your résumé',true)],
- Experience:['Experience','Add roles and independent initiatives in the order you want them shown.',()=>list(main,data.experience,'experience',()=>({...block(),link:''}),(d,x)=>{sectionFields(d,x);field(d,x,'link','Optional HTTPS link');field(d,x,'caseSlug','Related case URL ending')})],
+ Experience:['Experience','Add roles and independent initiatives in the order you want them shown.',()=>list(main,data.experience,'experience',()=>({...block(),link:''}),(d,x)=>{sectionFields(d,x);field(d,x,'role','Experience type or role (e.g. Internship)');field(d,x,'period','Dates (optional)');field(d,x,'link','Optional HTTPS link');relatedProject(d,x)})],
  'About & skills':['About & skills','Use specific examples and honest proficiency levels.',()=>{
  file(main,data,'photo','About portrait')
  list(main,data.educationList,'education',block,sectionFields)
  field(main,data,'about','Biography and approach','long')
  el(main,'h2','Capabilities')
- list(main,data.capabilities,'capability',block,sectionFields)
+ list(main,data.capabilities,'capability',block,(d,x)=>{sectionFields(d,x);field(d,x,'more','More about this skill (optional)','long')})
  el(main,'h2','Tools')
  list(main,data.skills,'tool',()=>({title:'',level:''}),(d,x)=>{field(d,x,'title','Tool');field(d,x,'level','Proficiency')})
  }],
  'Contact & search':['Contact & search','Only add an email address you want to make public. Visitors can open their email app directly.',()=>{
- file(main,data,'share','Custom social sharing image')
+ el(main,'p','Your public email enables Connect by email. Manage social profiles in Social links. Their icons are built in.')
  for(const [k,label] of Object.entries({contact:'Invitation',email:'Public email · optional',location:'Location',seoTitle:'Browser and search title',description:'Search description'}))field(main,data,k,label,['contact','description'].includes(k)?'long':'text')
+ const advanced=el(main,'details');el(advanced,'summary','Optional link preview image');el(advanced,'p','Shown when sharing your website link. Leave empty for the default preview.')
+ file(advanced,data,'share','Website preview')
  }]
 }
 function draw(){

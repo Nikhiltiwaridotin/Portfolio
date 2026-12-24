@@ -57,3 +57,11 @@ nav{gap:6px;flex-wrap:wrap;font-size:12px}
 #review button[aria-pressed=true]{background:#f4f6fa} .steps button{padding-left:10px}.project .actions a{color:var(--blue)}
 @media(max-width:520px){.steps button{font-size:11px;padding-left:4px}.intro .actions{gap:12px}}
 .cover svg{display:block;width:100%;transition:transform .35s}.cover:hover svg{transform:scale(1.03)}.project:nth-child(3n+1) .cover{background:#204bf0;color:white}
+
+.venture img{display:block;width:180px;height:90px;object-fit:contain;background:white;border-radius:5px;margin-bottom:22px}
+article figure img{display:block;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.cover:hover img{transform:none}
+.entry small{display:block;margin:0 0 10px}
+.entry small:empty{display:none}
+#contact .actions{flex-wrap:wrap;gap:20px}
+#contact .actions a{overflow-wrap:anywhere;max-width:100%}

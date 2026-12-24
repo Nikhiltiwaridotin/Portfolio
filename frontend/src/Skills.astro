@@ -1,0 +1,28 @@
+---
+import {site} from './work'
+---
+<section id="skills">
+<small>Capabilities & tools</small>
+<h2>Skills<span>.</span></h2>
+<div class="skillGrid">
+<div>{site.capabilities.map((x,i)=><div class="capability">
+<span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+<div><h3>{x.title}</h3><p>{x.text}</p>
+{x.more&&<details><summary><b>More</b><b>Less</b> about {x.title.toLowerCase()}</summary><p>{x.more}</p></details>}</div></div>)}</div>
+<div class="tools"><h3>Technical skills</h3><dl>{site.skills.map(x=><div><dt>{x.title}</dt><dd>{x.level}</dd></div>)}</dl>
+{site.resume&&<a href="/resume/">View résumé ↗</a>}</div></div></section>
+<style>
+h2{margin:12px 0 36px}
+.skillGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:start}
+.capability{display:grid;grid-template-columns:44px 1fr;padding:25px 0;border-top:var(--line)}
+.capability span{font-size:13px;font-weight:650;margin-top:4px}
+h3{font-size:clamp(23px,2vw,32px)}
+p{margin:12px 0}
+summary{color:var(--blue);font-size:14px;cursor:pointer;font-weight:600;list-style:none}
+summary::before{content:'+ ';font-size:18px}
+details[open] summary::before{content:'− '}
+details:not([open]) b:last-child,details[open] b:first-child{display:none}
+.tools{padding:clamp(24px,3vw,44px);background:#f2f5ff;border-top:3px solid var(--blue)}
+dl{margin:24px 0 0}dt{font-weight:600}dd{text-align:right;font-size:14px}
+@media(max-width:750px){.skillGrid{display:block}.capability{grid-template-columns:32px 1fr}}
+</style>

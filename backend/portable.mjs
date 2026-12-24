@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url'
 export default {name:'portable-links',hooks:{
  'astro:build:done'({dir}){
  const root=fileURLToPath(dir)
+ fs.rmSync(path.join(root,'contact.js'),{force:true})
  fs.rmSync(path.join(root,'architecture.webp'),{force:true})
  const site=JSON.parse(fs.readFileSync('frontend/src/content.json','utf8'))
  fs.rmSync(path.join(root,'Nikhil-Tiwari.pdf'),{force:true})

@@ -1,7 +1,7 @@
 function jump(key){current=key;draw();window.scrollTo(0,0)}
 function dashboard(){
  const stats=el(main,'div');stats.className='stats'
- for(const [label,n] of [['Projects',data.work.filter(x=>!x.draft&&!x.archived&&x.kind==='Project').length],['Case studies',data.work.filter(x=>!x.draft&&!x.archived&&x.kind==='Case study').length],['Drafts',data.work.filter(x=>x.draft&&!x.archived).length]]){
+ for(const [label,n] of [['Projects',data.work.filter(x=>!x.draft&&!x.archived&&!['Case study','Insight'].includes(x.kind)).length],['Case studies',data.work.filter(x=>!x.draft&&!x.archived&&x.kind==='Case study').length],['Drafts',data.work.filter(x=>x.draft&&!x.archived).length]]){
  const card=el(stats,'div');el(card,'b',n);el(card,'small',label)
  }
  el(main,'h2','Quick actions')
@@ -13,20 +13,12 @@ function dashboard(){
  }
  el(main,'p','Last workspace save: '+(localStorage.lastSave||'No save in this browser'))
 }
-function range(parent,label,key,min,max,callback){
- const r=el(el(parent,'label',label),'input')
- r.type='range';r.min=min;r.max=max;r.value=data[key]
- r.oninput=()=>{data[key]=Number(r.value);changed();callback()}
-}
-function crop(box,url){
- const frame=el(box,'div');frame.className='crop'
- const img=el(frame,'img');img.src=url
- const paint=()=>{
- img.style.objectPosition=img.style.transformOrigin=data.photoX+'% '+data.photoPosition+'%'
- img.style.transform='scale('+data.photoZoom/100+')'
- }
- for(const [label,key,min,max] of [['Horizontal','photoX',0,100],['Vertical','photoPosition',0,100],['Zoom','photoZoom',100,200]])range(box,label,key,min,max,paint)
- paint()
+function relatedProject(d,x){
+ const select=el(el(d,'label','Related project'),'select')
+ el(select,'option','No linked project').value=''
+ for(const item of data.work.filter(x=>x.slug&&!x.archived&&x.kind!=='Insight'))el(select,'option',item.title+(item.draft?' (draft)':'')).value=item.slug
+ select.value=x.caseSlug||''
+ select.onchange=()=>{x.caseSlug=select.value;changed()}
 }
 function library(box,pdf,select){
  button(box,'Choose from library',()=>run(async()=>{
@@ -45,7 +37,7 @@ function venturePanel(){
  if(!x)return button(main,'Add initiative',()=>{data.experience.push({...block(),venture:true,link:'',caseSlug:''});changed();draw()})
  sectionFields(main,x)
  field(main,x,'link','Company website')
- field(main,x,'caseSlug','Related case URL ending')
+ relatedProject(main,x)
  file(main,data,'logo','Company logo')
 }
 function previewPanel(){
@@ -80,7 +72,7 @@ function exportPanel(){
 function extras(){
  return {Dashboard:['Welcome, '+data.name.split(' ')[0]+'.','Manage your public portfolio and private drafts.',dashboard],
  'ProbFixora':['Independent initiative','Manage the dedicated company section.',venturePanel],
- 'Insights':['Insights','Use the project editor and choose Insight as the format. Only included articles appear in navigation.',()=>{
+ 'Insights':['Insights','Insights are optional articles about business problems or lessons learned. The section stays hidden until you publish one.',()=>{
  button(main,'+ Write an insight',()=>{jump('Projects & cases');main.querySelectorAll('button').item(main.querySelectorAll('button').length-1).click();const item=data.work.at(-1);item.kind='Insight';item.body=[{title:'Perspective',text:''}];draw();const d=main.querySelectorAll(':scope > div > details');d[d.length-1].open=true;d[d.length-1].scrollIntoView({block:'center'})})
  for(const x of data.work.filter(x=>x.kind==='Insight'))el(main,'p',summary(x))
  button(main,'Edit articles',()=>jump('Projects & cases'))

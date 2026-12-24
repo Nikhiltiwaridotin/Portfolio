@@ -1,12 +1,13 @@
 ---
+import {formatOf} from "../../upgrade.mjs"
 import Example from '../../Example.astro'
 import Layout from '../../Layout.astro'
 import {work,site} from '../../work'
-export function getStaticPaths(){return work.map((item,i)=>({params:{slug:item.slug},props:{item,next:work.find(x=>x.slug!==item.slug&&x.featured&&x.kind!=='Insight')}}))}
+export function getStaticPaths(){return work.map((item,i)=>({params:{slug:item.slug},props:{item,next:work.find(x=>x.slug!==item.slug&&x.featured&&formatOf(x)!=='Insight')}}))}
 const {item,next}=Astro.props
 ---
 <Layout title={item.title+' | '+site.name} description={item.intro}>
-<article><a href={item.kind==='Insight'?'/#insights':'/#work'}>{item.kind==='Insight'?'← Insights':'← Projects'}</a><h1>{item.title}</h1><small>{item.kind} · {item.type}</small><p class="lead">{item.intro}</p>
+<article><a href={item.kind==='Insight'?'/#insights':'/#work'}>{item.kind==='Insight'?'← Insights':'← Projects'}</a><h1>{item.title}</h1><small>{formatOf(item)} · {item.type}</small><p class="lead">{item.intro}</p>
 <p>{[item.date,item.tools].filter(Boolean).join(' · ')}</p><div class="actions">{item.links.map(x=><a href={x.link}>{x.title} ↗</a>)}{item.pdf&&<a href={item.pdf} download>Download report ↓</a>}{item.link&&<a href={item.link}>Open project ↗</a>}</div>
 {item.image&&<figure><a href={item.link||item.image}><img src={item.image} alt={item.alt}/></a><figcaption>{item.alt}</figcaption></figure>}
 {item.body.map(x=><div><h2>{x.title}</h2><p>{x.text}</p></div>)}
