@@ -1,4 +1,4 @@
-import {authorize} from './auth.mjs'
+import {authorize,studioPost} from './auth.mjs'
 import {publish} from './publish.mjs'
 import {archive,backup,restore} from './archive.mjs'
 import {fileURLToPath} from 'node:url'
@@ -117,7 +117,7 @@ http.createServer(async(req,res)=>{
  if(['/login.js','/panels.js','/studio.js','/studio.css'].includes(path))return sendFile(res,'backend'+path)
  if(path.startsWith('/media/')&&filename.test(path.slice(7)))return sendFile(res,filePath(path))
  }
- if(req.method!=='POST'||req.headers.origin!==origin||req.headers['x-studio']!=='1'){res.writeHead(403);return res.end()}
+ if(req.method!=='POST'||!studioPost(req,origin)){res.writeHead(403);return res.end()}
  res.setHeader('Content-Type','application/json')
  const chunks=[]
  let length=0
