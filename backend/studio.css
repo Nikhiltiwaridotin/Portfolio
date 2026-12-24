@@ -40,7 +40,7 @@ main{min-width:0}
 
 .crop{position:relative;width:min(100%,460px);height:auto;aspect-ratio:16/9;background:#f4f6fa;outline:1px solid #ced6de;margin:16px 0}
 .crop.photo{width:min(100%,280px);aspect-ratio:4/5}
-.crop.logo{width:min(100%,320px);aspect-ratio:2;background:white}
+.crop.logo{width:min(100%,240px);aspect-ratio:1;background:white}
 .crop.share{aspect-ratio:1200/630}
 .crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;margin:0}
 input[type=range]{padding:0;accent-color:#204bf0}

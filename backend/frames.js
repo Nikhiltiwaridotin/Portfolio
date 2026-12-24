@@ -1,7 +1,7 @@
 const frames={
  photo:[800,1000,'4:5'],
  image:[1600,900,'16:9'],
- logo:[800,400,'2:1'],
+ logo:[800,800,'1:1'],
  share:[1200,630,'1.91:1']
 }
 function frameEditor(box,obj,key,refresh){
@@ -13,7 +13,7 @@ function frameEditor(box,obj,key,refresh){
  img.src=obj[key]
  const state={x:50,y:50,zoom:100}
  if(key==='photo')Object.assign(state,{x:data.photoX,y:data.photoPosition,zoom:data.photoZoom})
- let cover=key!=='logo'
+ let cover=true
  const controls=el(box,'div')
  const sliders=[]
  function paint(){

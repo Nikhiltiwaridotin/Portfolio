@@ -33,7 +33,7 @@
 .portraitMat img{height:100%}
 .ventureName{display:flex;align-items:baseline;gap:.26em;margin-top:22px;font:650 clamp(32px,3.6vw,56px)/1.06 'Manrope Variable',sans-serif}
 .ventureName h2{margin:0;font-size:inherit}
-.ventureName img{display:inline-block;width:auto;height:.74em;height:1cap;aspect-ratio:1.55;object-fit:contain;margin:0;border:1px solid #e1e6ff;border-radius:4px;background:#fcf8ff}
+.ventureName img{display:inline-block;width:.74em;height:.74em;width:1cap;height:1cap;flex:none;object-fit:cover;margin:0;border-radius:3px;background:#fff}
 .glass{display:inline-flex;align-items:center;padding:14px 22px;border-radius:6px;background:#ffffff78;border:1px solid #b9c6e0;backdrop-filter:blur(8px)}
 .intro .glass{transition:background .2s,border-color .2s,color .2s,transform .2s}
 .intro .glass:is(:hover,:focus-visible){background:#e1ebff;color:#1432ac;border-color:#567df2;text-decoration:none}
