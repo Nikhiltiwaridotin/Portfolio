@@ -45,3 +45,15 @@ main{min-width:0}
 .crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;margin:0}
 input[type=range]{padding:0;accent-color:#204bf0}
 label[hidden]{display:none}
+@media(max-width:680px){
+ aside{padding:8px 14px}
+ nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:6px 0}
+ nav button{flex:none;min-height:44px;padding:9px 12px}
+ header{gap:6px;padding:10px 4%}
+ header :is(a,button),.tools button{min-height:44px;font-size:14px;padding:9px}
+ section{margin-top:24px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ button,input,select,textarea{max-width:100%}
+ details,section,output{overflow-wrap:anywhere}
+ input,select,textarea,summary{scroll-margin-top:180px}
+}

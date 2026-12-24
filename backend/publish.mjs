@@ -19,7 +19,8 @@ export function publish(){
  git('read-tree',main)
  const files=git('ls-files','-z').split('\0').filter(f=>/^(?:assets\/|work\/|resume\/|media\/|portfolio-studio-of-mine\/|(?:index.html|404.html|sitemap.xml|robots.txt|share.png|clarity.js|contact.js)$)/.test(f))
  for(const f of files)git('update-index','--force-remove','--',f)
- git('--work-tree='+path.resolve('dist'),'add','-f','--','.')
+ // Keep GitHub Pages domain settings and other files outside the generated site.
+ git('--work-tree='+path.resolve('dist'),'add','--ignore-removal','-f','--','.',':(exclude)CNAME',':(exclude).github/**')
  const site=git('commit-tree',git('write-tree'),'-p',main,'-m','Publish portfolio from Studio')
  git('push','--atomic','origin',src+':refs/heads/studio',site+':refs/heads/main')
  git('update-ref','refs/heads/studio',src,base)

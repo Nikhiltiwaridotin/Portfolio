@@ -24,7 +24,10 @@ const url=new URL(Astro.url.pathname,Astro.site)
 <nav><a href="/#review">Approach</a><a href="/#work">Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a>{work.some(x=>x.kind==='Insight')&&<a href="/#insights">Insights</a>}{site.resume&&<a href="/resume/">Résumé</a>}</nav>
 <a class="outline" href="/#contact">Contact me ↗</a></header>
 <main id="main"><slot/></main>
-<footer><div>© {site.name} · {site.location}</div><div class="social">{socials.map(x=><a href={x.link}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div><a href="#top">Back to top ↑</a></footer>
+<footer><div class="credit">© <time>{new Date().getFullYear()}</time> {site.name}<div>{site.location}</div></div><div class="social">{socials.map(x=><a href={x.link}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div><a href="#top">Back to top ↑</a></footer>
+<script>
+import './motion'
+</script>
 <script is:inline>
 if(location.protocol==='file:'){
  for(const a of document.links){

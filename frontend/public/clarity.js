@@ -40,7 +40,7 @@ function draw(t){
  const k=t*tau
  dx+=(tx-dx)*.06;dy+=(ty-dy)*.06
  ctx.setTransform(2,0,0,2,600,550);ctx.clearRect(-300,-275,600,550)
- const a=k+dx*.19,b=.34+dy*.14+.09*sin(k)
+ const a=k+dx*.32,b=.34+dy*.24+.09*sin(k)
  const sphere=points.map(([x,y,z])=>{
  const u=x*cos(a)-z*sin(a),v=x*sin(a)+z*cos(a)
  const depth=v*cos(b)-y*sin(b),s=164/(1-depth*.14)
@@ -52,7 +52,7 @@ function draw(t){
  }
  const nodes=labels.map((_,i)=>{
  const q=i*tau/6-Math.PI/2+.033*sin(k+i)
- return [cos(q)*194+dx*4,sin(q)*184+dy*4]
+ return [cos(q)*194+dx*9,sin(q)*184+dy*9]
  })
  sphere.forEach((p,i)=>{
  const front=p[2]>0
@@ -82,7 +82,7 @@ function draw(t){
 }
 let paused=media.matches||el.dataset.motion==='Off',visible=true,id,last=0,elapsed=0
 function tick(now){
- if(now-last>=32){elapsed+=Math.min(64,now-last)*speed;last=now;draw(elapsed%18000/18000)}
+ if(now-last>=15){elapsed+=Math.min(64,now-last)*speed;last=now;draw(elapsed%18000/18000)}
  id=requestAnimationFrame(tick)
 }
 function sync(){
@@ -98,11 +98,11 @@ btn.onclick=()=>{paused=!paused;sync()}
 media.onchange=()=>{paused=media.matches||el.dataset.motion==='Off';sync()}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas)
 document.addEventListener('visibilitychange',sync)
-canvas.onpointermove=e=>{
+el.onpointermove=e=>{
  if(e.pointerType!=='mouse'||paused)return
  const rect=canvas.getBoundingClientRect()
- tx=2*e.offsetX/rect.width-1;ty=2*e.offsetY/rect.height-1
+ tx=2*(e.clientX-rect.left)/rect.width-1;ty=2*(e.clientY-rect.top)/rect.height-1
 }
-canvas.onpointerleave=()=>{tx=ty=0}
+el.onpointerleave=()=>{tx=ty=0}
 document.fonts.ready.then(sync);sync()
 })()
