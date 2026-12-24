@@ -16,7 +16,7 @@ const cases=new Map(work.map(x=>[x.slug,x]))
 <h1>{site.name}<span>.</span></h1>
 <p class="lead">{site.headline} <em>{site.accent}</em></p>
 <p>{site.intro}</p>
-<div class="actions"><a class="btn" href="#work">Explore projects <span>↓</span></a>{site.resume?<a href="/resume/">View résumé ↓</a>:linkedin&&<a href={linkedin}>LinkedIn ↗</a>}</div>
+<div class="actions"><a class="btn" href="#work">Explore projects <span>↓</span></a>{site.resume?<a href="/resume/">View résumé ↓</a>:linkedin&&<a class="glass" href={linkedin}>LinkedIn ↗</a>}</div>
 </div><Clarity/></div>
 <Review/>
 <section id="work">
@@ -29,11 +29,37 @@ const cases=new Map(work.map(x=>[x.slug,x]))
 <div>{site.experience.filter(x=>x!==venture).map(x=><div class="entry"><small>{[x.role,x.period].filter(Boolean).join(" · ")}</small><h3>{x.title}</h3><p>{x.text}</p>
 {cases.has(x.caseSlug)&&<a href={'/work/'+x.caseSlug+'/'}>View project details →</a>}
 {x.link&&<a href={x.link}>Visit website ↗</a>}</div>)}</div></section>
-{venture&&<section class="venture split"><div>{site.logo&&<img src={site.logo} alt={venture.title+" logo"}/>}<small>What I’m building</small><h2>{venture.title}</h2></div><div><p>{venture.text}</p>
+{venture&&<section class="venture split"><div><small>What I’m building</small><div class="ventureName">{site.logo&&<img src={site.logo} alt=""/>}<h2>{venture.title}</h2></div></div><div><p>{venture.text}</p>
 <div class="actions">{venture.link&&<a href={venture.link}>Visit {venture.title} ↗</a>}{cases.has(venture.caseSlug)&&<a href={'/work/'+venture.caseSlug+'/'}>My approach →</a>}</div></div></section>}
-<section id="about" class="split"><div><h2>About me</h2>{site.photo&&<div class="portraitFrame"><img class="portrait" loading="lazy" src={site.photo} alt={site.name} style={{objectPosition:site.photoX+'% '+site.photoPosition+'%',transform:'scale('+site.photoZoom/100+')',transformOrigin:site.photoX+'% '+site.photoPosition+'%'}}/></div>}</div><div><p>{site.about}</p>{site.educationList.map(x=><div class="education"><small>{x.text}</small><h3>{x.title}</h3></div>)}</div></section>
+<section id="about" class="split"><div><h2>About me</h2>{site.photo&&<div class="portraitFrame"><div class="portraitMat"><img class="portrait" loading="lazy" src={site.photo} alt={site.name} style={{objectPosition:site.photoX+'% '+site.photoPosition+'%',transform:'scale('+site.photoZoom/100+')',transformOrigin:site.photoX+'% '+site.photoPosition+'%'}}/></div></div>}</div><div><p>{site.about}</p>{site.educationList.map(x=><div class="education"><small>{x.text}</small><h3>{x.title}</h3></div>)}</div></section>
 <Skills/>
 {insights.length>0&&<section id="insights"><h2>Insights</h2>{insights.map((x,i)=><Project item={x} index={i}/>)}</section>}
-<section id="contact" class="split"><h2>Get in touch</h2><div><p>{site.contact}</p>{site.email?<div class="actions"><a class="btn" href={'mailto:'+site.email}>Connect by email ↗</a><a href={'mailto:'+site.email}>{site.email}</a></div>:linkedin&&<a class="btn" href={linkedin}>Connect on LinkedIn ↗</a>}</div></section>
+<section id="contact">
+<h2>Let’s talk business<span>.</span></h2>
+<p>{site.contact}</p>
+{site.email?<details class="mailOptions">
+<summary class="btn">Connect by email</summary>
+<div class="mailChoices">
+<a href={'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(site.email)} target="_blank" rel="noopener noreferrer">Open Gmail ↗</a>
+<a href={'mailto:'+site.email}>Use mail app ↗</a>
+<button type="button" data-email={site.email} aria-live="polite">Copy address</button>
+</div>
+</details>:linkedin&&<a class="glass" href={linkedin}>Connect on LinkedIn ↗</a>}
+</section>
+<script>
+const options=document.querySelector<HTMLDetailsElement>('.mailOptions')
+if(options) options.ontoggle=()=>{
+ if(options.open) options.scrollIntoView({block:'nearest'})
+}
+const copy=document.querySelector<HTMLButtonElement>('[data-email]')
+if(copy) copy.onclick=async()=>{
+ const address=copy.dataset.email!
+ try {
+  await navigator.clipboard.writeText(address)
+  copy.textContent='Address copied'
+  setTimeout(()=>copy.textContent='Copy address',2400)
+ } catch { copy.replaceWith(document.createTextNode(address)) }
+}
+</script>
 
 </Layout>

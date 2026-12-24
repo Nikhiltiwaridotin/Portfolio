@@ -1,0 +1,54 @@
+.decision {
+ position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+ width:39%; aspect-ratio:1; border-radius:50%; background:#f9fbff;
+ border:1px solid #a9bfff; box-shadow:0 0 0 5px #ffffffae,0 5px 28px #204bf021;
+ display:flex; flex-direction:column; justify-content:center; align-items:center;
+ text-align:center; gap:6px; color:#15265a; padding:2.5%;
+}
+.decision small{font-size:clamp(9px,.78vw,12px);letter-spacing:.09em}
+.decision strong{font:700 clamp(14px,1.4vw,22px)/1.18 'Manrope Variable',sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.decision:hover{border-color:var(--blue);text-decoration:none}
+.portraitFrame {
+ width:min(100%,268px); margin:30px 0 0; padding:11px; border:1px solid #96a4bd;
+ background:white; aspect-ratio:auto; border-radius:2px;
+}
+.portraitMat{overflow:hidden;aspect-ratio:4/5;outline:1px solid #172a4c26}
+.portraitMat img{height:100%}
+.ventureName{display:flex;align-items:center;gap:16px;margin-top:22px}
+.ventureName h2{margin:0;font-size:clamp(32px,3.6vw,56px)}
+.ventureName img{width:clamp(66px,6vw,90px);height:auto;aspect-ratio:1.32;object-fit:contain;padding:3px;margin:0;border:1px solid #adbbdc;border-radius:7px;background:#fcf8ff}
+.glass{display:inline-flex;align-items:center;padding:14px 22px;border-radius:6px;background:#ffffff78;border:1px solid #b9c6e0;backdrop-filter:blur(8px)}
+.glass:hover{background:#fff;text-decoration:none}
+#contact{text-align:center;padding-block:clamp(56px,6vw,94px)}
+#contact p{max-width:56ch;margin:22px auto 30px;text-wrap:balance}
+#contact h2 span{color:#839dff}
+.mailOptions summary{cursor:pointer;list-style:none;gap:16px}
+.mailOptions summary::-webkit-details-marker{display:none}
+.mailOptions summary::after{content:'+';font-size:21px;line-height:1}
+.mailOptions[open] summary::after{content:'−'}
+.mailChoices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 20px;margin-top:18px;font-size:15px}
+.mailChoices :is(a,button){color:#fff;padding:11px 5px}
+footer{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;color:#cbd2e5;font-size:13px}
+footer>a{justify-self:end}
+footer .social{justify-content:center;align-items:center}
+footer .glass,#contact .glass{background:#ffffff0f;border-color:#ffffff42;padding:9px 14px}
+footer .glass:hover,#contact .glass:hover{background:#ffffff25}
+@media(max-width:1100px){
+ footer{display:flex;flex-direction:column;justify-content:center;text-align:center}
+ footer .social{order:-1}
+ footer a:first-child{margin-left:0}
+}
+@media(max-width:760px){
+ footer .social{display:grid;grid-template-columns:auto auto;gap:12px 25px}
+ footer .social a{justify-content:center;min-height:40px}
+ .portraitFrame{width:min(78%,235px);margin:0 auto 28px}
+ .ventureName{margin-bottom:22px}
+ .ventureName h2{margin:0}
+ .glass{padding:12px 15px}
+}
+@media(max-width:420px){
+ .intro .actions a{font-size:13px;padding:12px 13px}
+ .decision{width:44%;gap:3px}
+ .decision strong{font-size:clamp(12px,3.5vw,14px)}
+ .mailChoices{flex-direction:column}
+}

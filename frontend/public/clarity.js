@@ -17,8 +17,23 @@ function line(a,b,color,w=1){
  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke()
 }
 let dx=0,dy=0,tx=0,ty=0
+const decision=el.querySelector('.decision')
+const story=[
+ ['Example · 01','Why are customers leaving?'],
+ ['Check · 02','Are onboarding delays a factor?'],
+ ['Pilot · 03','Test a first-week check-in.']
+]
+let current=-1
 function draw(t){
- const k=t*tau,phase=sin(k/2)**4
+ const index=(media.matches||el.dataset.motion==='Off')?2:Math.floor(t*3)
+ if(current!==index){
+  current=index
+  decision.querySelector('small').textContent=story[index][0]
+  const title=decision.querySelector('strong')
+  title.textContent=story[index][1]
+  if(!paused)title.animate([{opacity:0},{opacity:1}],{duration:450})
+ }
+ const k=t*tau
  dx+=(tx-dx)*.06;dy+=(ty-dy)*.06
  ctx.setTransform(2,0,0,2,600,550);ctx.clearRect(-300,-275,600,550)
  const a=k+dx*.19,b=.34+dy*.14+.09*sin(k)
@@ -60,9 +75,6 @@ function draw(t){
  ctx.fillStyle='#f4f6fa';ctx.fillRect(x-w/2,y-14,w,28)
  ctx.fillStyle=strength>.6?blue:'#15265a';ctx.fillText(labels[i],x,y)
  })
- const glow=ctx.createRadialGradient(0,0,10,0,0,48+phase*38)
- glow.addColorStop(0,'#204bf06a');glow.addColorStop(1,'#204bf000')
- dot(0,0,88,glow);dot(0,0,17+phase*3,'#ffffff');dot(0,0,13+phase*3,blue)
 }
 let paused=media.matches||el.dataset.motion==='Off',visible=true,id,last=0,elapsed=0
 function tick(now){

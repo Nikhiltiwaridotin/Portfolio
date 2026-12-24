@@ -7,6 +7,7 @@ import {siInstagram,siGithub,siFacebook} from 'simple-icons'
 const icons:Record<string,string>={GitHub:siGithub.path,Instagram:siInstagram.path,Facebook:siFacebook.path,LinkedIn:'M2 8h4v14H2zM4 2a2.2 2.2 0 1 0 .1 0M9 8h4v2c1-2 3-2.4 4.5-2.4 3 0 4.5 2 4.5 6V22h-4v-8c0-3-1.3-3.3-2.4-3.3-1.5 0-2.6 1-2.6 3.3v8H9Z'}
 import './style.css'
 import './consulting.css'
+import './details.css'
 import {socials,work,site} from './work'
 const {title,description}=Astro.props
 const url=new URL(Astro.url.pathname,Astro.site)
@@ -17,13 +18,13 @@ const url=new URL(Astro.url.pathname,Astro.site)
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:type" content="website"/>
 <meta property="og:image" content={new URL(site.share||"/share.png",Astro.site)}/>
 <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:site.name,url:Astro.site, sameAs:socials.map(x=>x.link),knowsAbout:site.capabilities.map(x=>x.title)}).replaceAll('<','\\u003c')}/>
-</head><body>
+</head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/">{site.initials}<span>.</span></a>
 <nav><a href="/#review">Approach</a><a href="/#work">Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a>{work.some(x=>x.kind==='Insight')&&<a href="/#insights">Insights</a>}{site.resume&&<a href="/resume/">Résumé</a>}</nav>
 <a class="outline" href="/#contact">Contact me ↗</a></header>
 <main id="main"><slot/></main>
-<footer><div>© {site.name}<br/>{site.location}</div><div class="social">{socials.map(x=><a href={x.link}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}{site.email&&<a href={'mailto:'+site.email}>Email ↗</a>}{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div></footer>
+<footer><div>© {site.name} · {site.location}</div><div class="social">{socials.map(x=><a class:list={{glass:x.title==='LinkedIn'}} href={x.link}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div><a href="#top">Back to top ↑</a></footer>
 <script is:inline>
 if(location.protocol==='file:'){
  for(const a of document.links){
