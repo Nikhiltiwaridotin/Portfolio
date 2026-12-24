@@ -25,13 +25,16 @@ const cases=new Map(work.map(x=>[x.slug,x]))
 {!projects.length&&<a href="#experience">Explore my experience ↓</a>}
 </section>
 
-<section id="experience" class="split"><h2>Experience<span>.</span></h2>
-<div>{site.experience.filter(x=>x!==venture).map(x=><div class="entry"><small>{[x.role,x.period].filter(Boolean).join(" · ")}</small><h3>{x.title}</h3><p>{x.text}</p>
+<section id="experience"><h2>Experience<span>.</span></h2>
+{site.experience.filter(x=>x!==venture).map((x,i)=><div class="entry">
+<div class="role"><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+<div>{x.role&&<strong>{x.role}</strong>}{x.period&&<div class="period">{x.period}</div>}</div></div>
+<div><h3>{x.title}</h3><p>{x.text}</p>
 {cases.has(x.caseSlug)&&<a href={'/work/'+x.caseSlug+'/'}>View project details →</a>}
-{x.link&&<a href={x.link}>Visit website ↗</a>}</div>)}</div></section>
+{x.link&&<a href={x.link}>Visit website ↗</a>}</div></div>)}</section>
 {venture&&<section class="venture split"><div><small>What I’m building</small><div class="ventureName">{site.logo&&<img src={site.logo} alt=""/>}<h2>{venture.title}</h2></div></div><div><p>{venture.text}</p>
 <div class="actions">{venture.link&&<a href={venture.link}>Visit {venture.title} ↗</a>}{cases.has(venture.caseSlug)&&<a href={'/work/'+venture.caseSlug+'/'}>My approach →</a>}</div></div></section>}
-<section id="about" class="split"><div><h2>About me</h2>{site.photo&&<div class="portraitFrame"><div class="portraitMat"><img class="portrait" loading="lazy" src={site.photo} alt={site.name} style={{objectPosition:site.photoX+'% '+site.photoPosition+'%',transform:'scale('+site.photoZoom/100+')',transformOrigin:site.photoX+'% '+site.photoPosition+'%'}}/></div></div>}</div><div><p>{site.about}</p>{site.educationList.map(x=><div class="education"><small>{x.text}</small><h3>{x.title}</h3></div>)}</div></section>
+<section id="about" class:list={{withPortrait:site.photo}}><h2>About me<span>.</span></h2>{site.photo&&<div class="portraitFrame"><div class="portraitMat"><img class="portrait" loading="lazy" src={site.photo} alt={site.name} style={{objectPosition:site.photoX+'% '+site.photoPosition+'%',transform:'scale('+site.photoZoom/100+')',transformOrigin:site.photoX+'% '+site.photoPosition+'%'}}/></div></div>}<div class="bio"><p>{site.about}</p>{site.educationList.map(x=><div class="education"><small>{x.text}</small><h3>{x.title}</h3></div>)}</div></section>
 <Skills/>
 {insights.length>0&&<section id="insights"><h2>Insights</h2>{insights.map((x,i)=><Project item={x} index={i}/>)}</section>}
 <section id="contact">
