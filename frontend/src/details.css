@@ -35,9 +35,30 @@
 .ventureName h2{margin:0;font-size:inherit}
 .ventureName img{display:inline-block;width:.74em;height:.74em;width:1cap;height:1cap;flex:none;object-fit:cover;margin:0;border-radius:3px;background:#fff}
 .glass{display:inline-flex;align-items:center;padding:14px 22px;border-radius:6px;background:#ffffff78;border:1px solid #b9c6e0;backdrop-filter:blur(8px)}
-.intro .glass{transition:background .2s,border-color .2s,color .2s,transform .2s}
-.intro .glass:is(:hover,:focus-visible){background:#e1ebff;color:#1432ac;border-color:#567df2;text-decoration:none}
-@media(prefers-reduced-motion:no-preference){.intro .glass:hover{transform:translateY(-2px)}}
+.hero .intro .actions{gap:16px}
+.intro .actions :is(.glass,.btn){
+ --edge:#fff;--shade:#24417212;--shadow:#24386614;
+ min-height:54px;padding:12px 23px;border-radius:13px;border:1px solid #b4c4e2;
+ background-color:#ffffff70;
+ background-image:linear-gradient(165deg,#ffffffa6,transparent 52%),linear-gradient(#fff7,#e0e9fc70);
+ backdrop-filter:blur(12px) saturate(140%);
+ box-shadow:inset 0 2px 2px var(--edge),inset 0 -3px 5px var(--shade),0 4px 10px var(--shadow);
+ transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s,color .2s;
+}
+.intro .actions .btn{
+ --edge:#ffffff70;--shade:#09219955;--shadow:#204bf038;
+ background-color:var(--blue);border-color:#153ed9;
+ background-image:linear-gradient(164deg,#ffffff38,transparent 49%),linear-gradient(#ffffff14,transparent 50%,#09197130);
+}
+.intro .actions :is(.glass,.btn):is(:hover,:focus-visible){
+ text-decoration:none;box-shadow:inset 0 2px 3px var(--edge),inset 0 -3px 5px var(--shade),0 7px 17px var(--shadow);
+}
+.intro .actions .glass:is(:hover,:focus-visible){background-color:#dce8ff;color:#1432ac;border-color:#6789ec}
+.intro .actions .btn:is(:hover,:focus-visible){background-color:#173ed7}
+@media(prefers-reduced-motion:no-preference){
+ .intro .actions :is(.glass,.btn):hover{transform:translateY(-2px)}
+ .intro .actions :is(.glass,.btn):active{transform:translateY(1px)}
+}
 #contact{text-align:center;padding-block:clamp(56px,6vw,94px)}
 #contact p{max-width:56ch;margin:22px auto 30px;text-wrap:balance}
 #contact h2 span{color:#839dff}
@@ -71,7 +92,8 @@ footer .social{justify-content:center;align-items:center}
  .glass{padding:12px 15px}
 }
 @media(max-width:420px){
- .intro .actions a{font-size:13px;padding:12px 13px}
+ .hero .intro .actions{gap:10px}
+ .intro .actions :is(.glass,.btn){font-size:13px;padding:10px 12px;min-height:46px;gap:9px}
  .decision{width:44%;gap:3px}
  .decision strong{font-size:clamp(12px,3.5vw,14px)}
  .mailChoices{flex-direction:column}
