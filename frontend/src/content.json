@@ -5,7 +5,7 @@
   "headline": "Understanding complexity.",
   "accent": "Creating clarity.",
   "intro": "I analyse business challenges, connect insights across people, processes and data, and translate them into practical recommendations.",
-  "photo": "",
+  "photo": "/media/843ad062-fb05-46c8-9882-36071658460e.webp",
   "resume": "",
   "motion": "Standard",
   "photoX": 50,
@@ -51,13 +51,17 @@
     {
       "title": "RBSC Solar",
       "text": "I studied processes across departments, identified coordination gaps and prepared business requirements for CRM planning.",
+      "role": "Internship",
+      "period": "",
       "link": "",
       "venture": false,
-      "caseSlug": "rbscsolar.in"
+      "caseSlug": "rbsc-solar"
     },
     {
       "title": "ProbFixora",
       "text": "I’m building ProbFixora to help businesses understand operational problems and decide where a process change or a technology investment makes sense.",
+      "role": "",
+      "period": "",
       "link": "https://probfixora.co.in/",
       "venture": true,
       "caseSlug": "probfixora"
@@ -66,11 +70,13 @@
   "capabilities": [
     {
       "title": "Business analysis",
-      "text": "Process analysis, requirements documentation, bottleneck identification and CRM planning."
+      "text": "Process analysis, requirements documentation, bottleneck identification and CRM planning.",
+      "more": "I trace a request across teams, identify where ownership becomes unclear and document what the next person needs to know."
     },
     {
       "title": "Data analysis",
-      "text": "Business performance reporting, dashboard development and data querying."
+      "text": "Business performance reporting, dashboard development and data querying.",
+      "more": "I check what each row represents, compare equivalent periods and reconcile a summary with its source before interpreting a change."
     }
   ],
   "skills": [
@@ -99,7 +105,8 @@
       "date": "",
       "tools": "",
       "links": [],
-      "kind": "Case study",
+      "customKind": "",
+      "kind": "Internship project",
       "type": "Process analysis",
       "intro": "From coordination gaps to CRM requirements",
       "body": [
@@ -137,6 +144,7 @@
       "date": "",
       "tools": "",
       "links": [],
+      "customKind": "",
       "kind": "Case study",
       "type": "Independent initiative",
       "intro": "Exploring where technology can help a business",
@@ -171,6 +179,7 @@
       "date": "",
       "tools": "",
       "links": [],
+      "customKind": "",
       "kind": "Project",
       "type": "Business data",
       "intro": "Why can sales fall when order volume rises?",
@@ -205,6 +214,7 @@
       "date": "",
       "tools": "",
       "links": [],
+      "customKind": "",
       "kind": "Project",
       "type": "Power BI",
       "intro": "Which comparisons help a manager spot a change?",
@@ -239,6 +249,7 @@
       "date": "",
       "tools": "",
       "links": [],
+      "customKind": "",
       "kind": "Project",
       "type": "SQL",
       "intro": "How can grouped totals be checked against the source?",
