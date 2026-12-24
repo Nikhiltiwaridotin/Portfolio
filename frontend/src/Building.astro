@@ -1,15 +1,15 @@
 ---
 const lines=(n:number)=>Array.from({length:n+1},(_,i)=>i/n)
 ---
-<svg viewBox="0 0 520 490" aria-hidden="true" fill="none" stroke="#154350" stroke-width=".85">
+<svg viewBox="0 0 520 490" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-width=".85">
 {[[360,138,174,225],[113,207,132,245],[235,21,236,163]].map(([x,y,w,h],idx)=>
 <g>
 {[-1,1].map(s=>{
  const b=x+s*w*(s<0?.79:1), c=y+h*(s<0?.76:1)
  return <g>
- <polygon points={x+','+y+' '+b+','+c+' '+b+',500 '+x+',500'} fill={s<0?'#f9f8f3':'#c5d8d3'}/>
+ <polygon points={x+','+y+' '+b+','+c+' '+b+',500 '+x+',500'} fill={s<0?'var(--paper)':'var(--divider)'}/>
  {lines(46).map(t=><line x1={x+(b-x)*t} x2={x+(b-x)*t} y1={y+(c-y)*t} y2="500" stroke-width={s<0?.65:2.2}/>)}
- {lines(20).map(t=><line x1={x} x2={b} y1={y+t*550} y2={c+t*(550-(c-y)*.66)} stroke-width="4" stroke={s<0?'#f9f8f3':'#154350'}/>)}
+ {lines(20).map(t=><line x1={x} x2={b} y1={y+t*550} y2={c+t*(550-(c-y)*.66)} stroke-width="4" stroke={s<0?'var(--paper)':'var(--ink)'}/>)}
  {lines(20).map(t=><line x1={x} x2={b} y1={y+t*550} y2={c+t*(550-(c-y)*.66)}/>)}
  </g>
 })}

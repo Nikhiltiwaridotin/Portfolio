@@ -1,4 +1,4 @@
-.hero{display:grid;grid-template-columns:53% 47%;padding-block:26px;background:#f4f6fa}
+.hero{display:grid;grid-template-columns:53% 47%;padding-block:26px;background:var(--paper)}
 .intro{width:100%;padding-block:45px}
 .hero h1{font-size:min(7.6vw,116px);font-weight:740;margin:24px 0 26px}
 h1,h2,h3,.brand,.lead{font-family:'Manrope Variable',sans-serif}
@@ -7,14 +7,14 @@ h1,h2,h3,.brand,.lead{font-family:'Manrope Variable',sans-serif}
 .intro p:not(.lead){max-width:min(93%,490px);font-size:clamp(16px,1.26vw,20px)}
 .ecosystem{position:relative}
 canvas{display:block;width:100%}
-#motion{position:absolute;right:0;bottom:4%;width:34px;height:34px;border:1px solid #bac3d9;border-radius:50%;font-size:12px;color:#344269}
+#motion{position:absolute;right:0;bottom:4%;width:34px;height:34px;border:1px solid var(--divider);border-radius:50%;font-size:12px;color:var(--ink)}
 #motion:hover{background:white;text-decoration:none}
 #review h2{font-size:clamp(38px,4.2vw,67px);margin:16px 0 42px}
 .steps{display:grid;grid-template-columns:repeat(6,1fr)}
-.steps button{text-align:left;padding:18px 8px 18px 0;color:#455067;border-bottom:2px solid #d9deea}
+.steps button{text-align:left;padding:18px 8px 18px 0;color:var(--muted);border-bottom:2px solid var(--divider)}
 .steps span{display:block;font-size:12px;margin-bottom:10px}
 .steps [aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
-.walk{display:grid;grid-template-columns:34% 1fr;gap:9%;padding:40px 4%;background:#f4f6fa;margin-top:28px}
+.walk{display:grid;grid-template-columns:34% 1fr;gap:9%;padding:40px 4%;background:var(--paper);margin-top:28px}
 .walk h3{font-size:clamp(23px,2vw,32px);line-height:1.24}
 .walk small{display:block;margin-bottom:12px}
 .walk p{margin-bottom:0}
@@ -22,14 +22,14 @@ canvas{display:block;width:100%}
 .project{display:grid;grid-template-columns:1fr 44%;align-items:center;gap:7%;padding:32px 0;border-top:var(--line)}
 .project h3{margin-top:16px;font-size:clamp(28px,3vw,46px)}
 .project p{margin:14px 0 22px}
-.cover{aspect-ratio:16/9;display:grid;align-content:center;overflow:hidden;background:#e9eeff;color:#173dbf;position:relative}
+.cover{aspect-ratio:16/9;display:grid;align-content:center;overflow:hidden;background:var(--paper);color:var(--blue);position:relative}
 .cover img{width:100%;height:100%;position:absolute;object-fit:cover;transition:transform .4s}
 .cover:hover img{transform:scale(1.035)}
 .cover b{padding:0 9%;font:650 clamp(21px,2.6vw,41px)/1.12 'Manrope Variable',sans-serif;letter-spacing:-.055em}
 .cover small{margin:0 9% 12px;color:inherit}
-.project:nth-child(2n+1) .cover{background:#15265a;color:white}
+.project:nth-child(2n+1) .cover{background:var(--ink);color:white}
 .cover:hover{text-decoration:none}
-.venture{background:#15265a}
+
 .venture img{max-height:90px;max-width:180px}
 .portrait{width:min(86%,390px);aspect-ratio:4/5;object-fit:cover;display:block;margin-top:32px}
 .education{margin-bottom:30px}
@@ -54,7 +54,7 @@ nav{gap:6px;flex-wrap:wrap;font-size:12px}
 
 .portraitFrame{overflow:hidden;max-width:390px;aspect-ratio:4/5}.portraitFrame img{margin:0;width:100%}.project .rowLink{color:var(--blue)}.social a:first-child{margin-left:0}
 
-#review button[aria-pressed=true]{background:#f4f6fa} .steps button{padding-left:10px}.project .actions a{color:var(--blue)}
+#review button[aria-pressed=true]{background:var(--paper)} .steps button{padding-left:10px}.project .actions a{color:var(--blue)}
 @media(max-width:520px){.steps button{font-size:11px;padding-left:4px}.intro .actions{gap:12px}}
 .cover svg{display:block;width:100%;transition:transform .35s}.cover:hover svg{transform:scale(1.03)}.project:nth-child(3n+1) .cover{background:#204bf0;color:white}
 
