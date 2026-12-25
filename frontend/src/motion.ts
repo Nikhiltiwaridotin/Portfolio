@@ -27,6 +27,15 @@ themeButton.onclick=()=>{
  transition.finished.finally(()=>root.classList.remove('theme-snapshot'))
 }
 
+const backTop=document.querySelector<HTMLAnchorElement>('.backTop')!
+function syncBackTop(){
+ const atTop=window.scrollY<=0
+ if(backTop.hidden!==atTop)backTop.hidden=atTop
+}
+window.addEventListener('scroll',syncBackTop,{passive:true})
+window.addEventListener('pageshow',syncBackTop)
+syncBackTop()
+
 const menuButton=document.querySelector<HTMLButtonElement>('#menu-toggle')!
 const navigation=document.querySelector<HTMLElement>('#primary-nav')!
 const actions=menuButton.parentElement!
