@@ -13,6 +13,35 @@ themeButton.onclick=()=>{
 }
 refreshTheme()
 
+const menuButton=document.querySelector<HTMLButtonElement>('#menu-toggle')!
+const navigation=document.querySelector<HTMLElement>('#primary-nav')!
+const actions=menuButton.parentElement!
+const compact=matchMedia('(max-width: 1050px)')
+function setMenu(open:boolean){
+ navigation.hidden=compact.matches&&!open
+ menuButton.setAttribute('aria-expanded',String(open))
+}
+function arrangeMenu(){
+ // Keep keyboard traversal in the same order as the visible controls.
+ if(compact.matches)actions.after(navigation)
+ else actions.before(navigation)
+ menuButton.hidden=!compact.matches
+ setMenu(false)
+}
+arrangeMenu()
+compact.addEventListener('change',arrangeMenu)
+menuButton.onclick=()=>setMenu(navigation.hidden)
+document.addEventListener('click',e=>{
+ if(compact.matches&&!navigation.hidden&&!menuButton.contains(e.target as Node))setMenu(false)
+})
+document.addEventListener('focusin',e=>{
+ if(compact.matches&&!navigation.contains(e.target as Node)&&e.target!==menuButton)setMenu(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&compact.matches&&!navigation.hidden){setMenu(false);menuButton.focus()}
+})
+window.addEventListener('pageshow',()=>setMenu(false))
+
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 const pointer = matchMedia('(hover: hover) and (pointer: fine)')
 const enabled = document.querySelector('.ecosystem')?.getAttribute('data-motion') !== 'Off'

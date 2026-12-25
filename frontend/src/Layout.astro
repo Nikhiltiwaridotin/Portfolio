@@ -24,14 +24,18 @@ try{if(localStorage.getItem('nt-theme')==='dark')document.documentElement.datase
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/">{site.initials}<span>.</span></a>
-<nav><a href="/#review">Approach</a><a href="/#work">Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a>{work.some(x=>x.kind==='Insight')&&<a href="/#insights">Insights</a>}{site.resume&&<a href="/resume/">Résumé</a>}</nav>
+<nav id="primary-nav" aria-label="Main"><a href="/#review">Approach</a><a href="/#work">Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a>{work.some(x=>x.kind==='Insight')&&<a href="/#insights">Insights</a>}{site.resume&&<a href="/resume/">Résumé</a>}</nav>
 <div class="headerActions">
 <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button>
-<a class="outline" href="/#contact">Contact me ↗</a></div></header>
+<a class="outline" href="/#contact">Contact me ↗</a>
+<button id="menu-toggle" type="button" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false" hidden>
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+<path d="M3 5.5h18"/><path d="M3 12h18"/><path d="M3 18.5h18"/>
+</svg></button></div></header>
 <main id="main"><slot/></main>
 <footer><div class="credit">Copyright © <time>2026</time> {site.name}<div>{site.location}</div></div><div class="social">{socials.map(x=><a href={x.link}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div><a href="#top">Back to top ↑</a></footer>
 <script>

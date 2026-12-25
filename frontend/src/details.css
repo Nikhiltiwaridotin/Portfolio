@@ -161,3 +161,34 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
 [data-theme=dark] .portraitFrame{background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(140deg,var(--blue),var(--divider),var(--tint)) border-box}
 [data-theme=dark] :is(.mailChoices a,.mailChoices button):hover{background:#283956}
 [data-theme=dark] ::selection{background:#afc6ff;color:#0e1523}
+
+#primary-nav[hidden],#menu-toggle[hidden]{display:none}
+@media(max-width:1050px){
+ header{position:relative;z-index:2;gap:6px;padding-block:12px}
+ .skip{z-index:3}
+ .headerActions{gap:10px}
+ #menu-toggle{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);margin-right:-9px}
+ #menu-toggle:hover,#menu-toggle[aria-expanded=true]{color:var(--blue)}
+ #menu-toggle path{transform-origin:12px 12px}
+ #menu-toggle[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(6.5px)}
+ #menu-toggle[aria-expanded=true] path:nth-child(2){opacity:0}
+ #menu-toggle[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-6.5px)}
+ .headerActions+#primary-nav:not([hidden]){
+  position:absolute;inset:100% 0 auto;display:block;max-height:calc(100dvh - 72px);overflow:auto;
+  padding:6px var(--pad) 14px;background:white;border-block:var(--line);box-shadow:0 15px 24px #0001
+ }
+ [data-theme=dark] .headerActions+#primary-nav{background:#0e1523;box-shadow:0 15px 24px #0004}
+ .headerActions+#primary-nav a{display:block;text-align:left;padding:13px 4px;font-size:16px;background:none;outline-offset:-3px}
+ .headerActions+#primary-nav a+a{border-top:var(--line)}
+ .headerActions+#primary-nav a:is(:hover,:focus-visible,:active){color:var(--blue)}
+}
+@media(max-width:360px){
+ .headerActions{gap:5px}
+ header .outline{padding-inline:10px}
+ header .brand{font-size:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #menu-toggle path{transition:transform .18s,opacity .15s}
+ .headerActions+#primary-nav:not([hidden]){animation:nav-open .16s ease-out}
+ @keyframes nav-open{from{opacity:0;transform:translateY(-5px)}}
+}
