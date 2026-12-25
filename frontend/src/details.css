@@ -101,12 +101,20 @@ footer .socialLinks a:has(svg){display:inline-flex;justify-content:center;align-
 footer .socialLinks svg{width:20px;height:20px}
 footer .socialLinks a:has(svg):is(:hover,:active,:focus-visible){background:#ffffff12}
 .backTop:not([hidden]){
- position:fixed;z-index:1;right:calc(clamp(12px,2vw,32px) + env(safe-area-inset-right));
- bottom:calc(clamp(12px,2vw,32px) + env(safe-area-inset-bottom));
+ position:fixed;z-index:1;right:calc(clamp(20px,4vw,46px) + env(safe-area-inset-right));
+ bottom:var(--return-inset,32px);
  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
- color:white;background:#204bf0;box-shadow:inset 0 0 0 1px #ffffff36,0 3px 14px #0003
+ color:white
 }
-[data-theme=dark] .backTop:not([hidden]){background:var(--action)}
+.backTop::before{
+ content:'';position:absolute;inset:5px;border-radius:50%;z-index:-1;
+ background:var(--action,#204bf0);box-shadow:inset 0 0 0 1px #ffffff36,0 2px 8px #0002
+}
+.backTop svg{width:17px;height:17px}
+@media(max-width:760px){
+ .backTop:not([hidden]){right:calc(6.6vw + env(safe-area-inset-right))}
+ .backTop::before{inset:6px}
+}
 .backTop:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 6px #204bf0}
 @media(prefers-reduced-motion:no-preference){
  .backTop:not([hidden]){animation:top-enter .2s ease-out}

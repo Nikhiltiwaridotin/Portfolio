@@ -28,6 +28,19 @@ themeButton.onclick=()=>{
 }
 
 const backTop=document.querySelector<HTMLAnchorElement>('.backTop')!
+// Keep the control fixed during scroll. Match its resting position to the footer.
+const footer=document.querySelector('footer')!
+const download=footer.querySelector('a[download]')
+const phone=matchMedia('(max-width:760px)')
+function alignBackTop(){
+ const box=footer.getBoundingClientRect()
+ const link=download?.getBoundingClientRect()
+ const center=phone.matches&&link ? box.bottom-link.top-link.height/2 : box.height+42
+ backTop.style.setProperty('--return-inset',Math.min(center,innerHeight*.36)-22+'px')
+}
+new ResizeObserver(alignBackTop).observe(footer)
+window.addEventListener('resize',alignBackTop)
+alignBackTop()
 function syncBackTop(){
  const atTop=window.scrollY<=0
  if(backTop.hidden!==atTop)backTop.hidden=atTop
