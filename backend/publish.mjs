@@ -13,6 +13,7 @@ export function publish(){
  git('fetch','origin','refs/heads/studio:refs/remotes/origin/studio','refs/heads/main:refs/remotes/origin/main')
  const base=git('rev-parse','HEAD'),main=git('rev-parse','origin/main')
  if(base!==git('rev-parse','origin/studio'))throw Error('outdated')
+ if(git('ls-tree','--name-only',main,'studio/editor.js'))throw Error('browser-studio')
  git('read-tree',base)
  git('add','--','frontend/src/content.json','frontend/public/media')
  const src=git('commit-tree',git('write-tree'),'-p',base,'-m','Update published portfolio content')
@@ -26,6 +27,6 @@ export function publish(){
  git('update-ref','refs/heads/studio',src,base)
  execFileSync('git',['read-tree',src])
  return site
- }catch(e){console.error('Git operation failed',e.status);throw Error(e.message==='outdated'?'Studio changed elsewhere. Back up and open the latest studio branch.':'Check GitHub permissions, connection and branch status before retrying.')}
+ }catch(e){console.error('Git operation failed',e.status);throw Error(e.message==='browser-studio'?'Use nikhiltiwari.in/studio/ to publish. Export a backup here to transfer existing drafts.':e.message==='outdated'?'Studio changed elsewhere. Back up and open the latest studio branch.':'Check GitHub permissions, connection and branch status before retrying.')}
  finally{fs.rmSync(temp,{recursive:true,force:true})}
 }

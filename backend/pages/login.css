@@ -1,0 +1,15 @@
+[hidden]{display:none!important}
+#login{margin:clamp(36px,10vh,120px) auto;width:min(88%,520px)}
+#login small,#login a{color:#204bf0}
+#login a{padding:0;border:none;text-decoration:underline}
+#login button,#publish:enabled{background:#204bf0;color:white;border-color:#204bf0}
+#login button{padding:14px 24px;border-radius:26px}
+#login h1{letter-spacing:-.045em}
+#login summary{font:600 16px system-ui}
+#login li{margin:12px 0}
+#message{margin-top:15px;color:#9b263d}
+.notice{font-size:13px;margin:18px 0}
+iframe{background:white;width:100%;margin-top:20px}
+button:disabled{opacity:.5;cursor:default}
+.locked nav{display:none}
+@media(max-width:680px){header{position:static}#login{margin-top:32px}}

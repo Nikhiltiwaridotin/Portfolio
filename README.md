@@ -1,7 +1,9 @@
-# Online Portfolio Studio
+# Portfolio Studio
 
-This branch contains the public source of the portfolio editor. Use the owner account on GitHub to create or resume a private Codespace on studio. Keep port 4310 private. Open its forwarded HTTPS URL in a new tab. If needed, run npm run studio from the Codespace terminal. The editor will ask you to set a unique password on first use. Store it in your password manager.
+Open https://nikhiltiwari.in/studio/ on a trusted device. The editor runs in your browser, without a Codespace. Use a fine-grained GitHub token limited to the Portfolio repository and Contents read/write. Keep it in a password manager. Never commit it. Sign out when finished.
 
-Resume the same Codespace from other devices. Drafts, login settings and backups are outside Git tracking. They can disappear if the workspace is deleted. Back up using Export & backup. A new Codespace needs a new password. Sign out after editing and stop the Codespace to conserve compute.
+Save draft stores work in IndexedDB on this device. Clearing browser storage removes local drafts. Export & backup transfers drafts and media between devices. Use the old private workspace only to retrieve an earlier backup. Do not publish from that workspace.
 
-Save draft stores only in the workspace. Prepare site builds a preview. Publish sends included content and its media to the public studio and main branches. Do not upload sensitive data. Public Git history retains older versions. Never commit .studio. URL screenshot capture requires local Chrome and is disabled online. Use screenshot uploads instead.
+Prepare site validates the public entries and renders the portfolio in the browser. Preview is a layout check with scripts disabled. Publish creates a commit on main using the GitHub Git Data API. The update is non-forced and based on the last loaded revision. Published content, included files and Git history are public. The source of truth for future edits is main's studio/content.json and media folder.
+
+Run npm ci and npm run build:studio using Node 22. The Studio build compiles the existing Astro components and packages the editor into dist/studio. When upgrading an installed editor, deploy index.html, editor.css and editor.js only. Do not overwrite studio/content.json with the bootstrap snapshot. Keep the fonts in assets. The main branch contains the static site and the studio branch contains the editor source.

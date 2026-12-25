@@ -10,7 +10,7 @@ function frameEditor(box,obj,key,refresh){
  stage.className='crop '+key
  const img=el(stage,'img')
  img.alt='Current image framing'
- img.src=obj[key]
+ img.src=mediaURL(obj[key])
  const state={x:50,y:50,zoom:100}
  if(key==='photo')Object.assign(state,{x:data.photoX,y:data.photoPosition,zoom:data.photoZoom})
  let cover=true

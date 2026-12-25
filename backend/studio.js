@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s)
+const mediaURL=path=>window.pagesStudio?.mediaURL(path)??path
 const main=$('section')
 let data,current='Dashboard',dirty=false,busy=false
 function status(message,failed=false){
@@ -7,6 +8,7 @@ function status(message,failed=false){
 }
 function changed(){$("#publish").disabled=true;dirty=true;status('Unsaved changes')}
 async function api(path,body){
+ if(window.pagesStudio)return window.pagesStudio.api(path,body)
  const r=await fetch('/'+path,{method:'POST',headers:{'X-Studio':'1'},body})
  if(r.status===401)throw Error('Session expired. Reload and sign in again.')
  const value=await r.json()
@@ -71,7 +73,7 @@ function file(parent,obj,key,label,pdf=false){
  if(!pdf)frameEditor(box,obj,key,show)
  const tools=el(box,'div');tools.className='tools'
  const a=el(tools,'a','View file ↗')
- a.href=obj[key];a.target='_blank';a.rel='noopener'
+ a.href=mediaURL(obj[key]);a.target='_blank';a.rel='noopener'
  button(tools,'Remove file',()=>{obj[key]='';changed();show()})
  }
  }
@@ -174,11 +176,12 @@ for(const key of ['save','prepare'])$('#'+key).onclick=()=>run(async()=>{
  status(key==='save'?'Saving…':'Building preview…')
  await api(key,JSON.stringify(data))
  $('#publish').disabled=key!=='prepare';dirty=false;localStorage.lastSave=new Date().toLocaleString()
- if(key==='prepare'&&current==='Device preview')draw()
+ if(key==='prepare'&&window.pagesStudio)jump('Device preview')
+ else if(key==='prepare'&&current==='Device preview')draw()
  status(key==='save'?'Draft saved privately':'Preview ready · Review before publishing')
 })
 window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}}
-run(async()=>{data=await api('load');draw();status('Private workspace')})
+if(!$('#login'))run(async()=>{data=await api('load');draw();status('Private workspace')})
 
 $('#publish').onclick=()=>run(async()=>{
  if(dirty||!confirm('Publish the prepared website, included media and content to the public Portfolio repository? Earlier versions stay in Git history.'))return
@@ -189,6 +192,7 @@ $('#publish').onclick=()=>run(async()=>{
 })
 $('#logout').onclick=async()=>{
  if(dirty&&!confirm('Discard unsaved edits and sign out?'))return
+ if(window.pagesStudio)return window.pagesStudio.logout()
  await fetch('/logout',{method:'POST',headers:{'X-Studio':'1'}})
  dirty=false;location.replace('/')
 }

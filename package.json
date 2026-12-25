@@ -13,6 +13,7 @@
   },
   "scripts": {
     "build": "astro build",
+    "build:studio": "astro build && node backend/pages/build.mjs",
     "dev": "astro dev",
     "preview": "astro preview",
     "studio": "node backend/server.mjs"

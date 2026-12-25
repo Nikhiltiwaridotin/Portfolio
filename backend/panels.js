@@ -27,7 +27,7 @@ function library(box,pdf,select){
  if(!paths.length)el(area,'p','No uploads yet.')
  for(const path of paths){
  const b=button(area,pdf?'PDF · '+path.slice(7,15):'',()=>select(path))
- if(!pdf){const img=el(b,'img');img.src=path;img.alt='Select '+path.slice(7,15)}
+ if(!pdf){const img=el(b,'img');img.src=mediaURL(path);img.alt='Select '+path.slice(7,15)}
  }
  button(area,'Close',()=>area.remove())
  }))
@@ -42,11 +42,12 @@ function venturePanel(){
 }
 function previewPanel(){
  const tools=el(main,'div');tools.className='tools'
- const frame=el(main,'iframe');frame.title='Local portfolio preview';frame.src='/preview/'
- for(const [label,size] of [['Desktop','100%'],['Tablet','768px'],['Mobile','390px']])button(tools,label,()=>frame.width=size)
+ const frame=el(main,'iframe');frame.title='Local portfolio preview';if(window.pagesStudio)window.pagesStudio.preview(frame);else frame.src='/preview/'
+ for(const [label,size] of [['Desktop','100%'],['Tablet','768px'],['Mobile','390px']])button(tools,label,()=>{frame.width=size;frame.style.width=size})
  frame.width='100%'
 }
 function download(kind){
+ if(window.pagesStudio)return run(()=>window.pagesStudio.download(kind))
  run(async()=>{
  const r=await fetch('/'+kind,{method:'POST',headers:{'X-Studio':'1'},body:JSON.stringify(data)})
  if(!r.ok)throw Error((await r.json()).error)
@@ -58,6 +59,7 @@ function download(kind){
 }
 function exportPanel(){
  button(main,'Download public ZIP',()=>download('export'))
+ if(window.pagesStudio)el(main,'p','The ZIP contains the portfolio only. Open the editor on this domain to publish changes.')
  el(main,'h2','Private workspace')
  el(main,'p','Backups include drafts and attached media. Keep them off GitHub. Restore only your own backup.')
  button(main,'Back up content',()=>download('backup'))
@@ -83,10 +85,10 @@ function extras(){
  const paths=await api('library')
  if(!paths.length)el(area,'p','Upload images or PDFs in an editor to see them here.')
  for(const path of paths){
- const a=el(area,'a',path.endsWith('pdf')?'PDF · '+path.slice(7,15):'');a.href=path;a.target='_blank';a.rel='noopener'
+ const a=el(area,'a',path.endsWith('pdf')?'PDF · '+path.slice(7,15):'');a.href=mediaURL(path);a.target='_blank';a.rel='noopener'
  if(!path.endsWith('pdf'))el(a,'img').src=path
  }
  })],
- 'Device preview':['Device preview','Prepare site first. The full desktop preview opens via Preview in the header.',previewPanel],
+ 'Device preview':['Device preview',window.pagesStudio?'Check page layout and content. Animation and links are disabled in this preview.':'Prepare site first. The full desktop preview opens via Preview in the header.',previewPanel],
  'Export & backup':['Export & backup','The public ZIP includes the last prepared site only. Prepare and preview it after editing.',exportPanel]}
 }
