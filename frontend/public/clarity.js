@@ -80,8 +80,16 @@ function draw(t){
  ctx.fillStyle=strength>.6?blue:ink;ctx.fillText(labels[i],x,y)
  })
 }
-let paused=media.matches||el.dataset.motion==='Off',visible=true,id,last=0,elapsed=0
+let reduced=media.matches,paused=reduced||el.dataset.motion==='Off',visible=true,id,last=0,elapsed=0
+function updatePreference(){
+ if(reduced===media.matches)return false
+ reduced=media.matches
+ paused=reduced||el.dataset.motion==='Off'
+ sync()
+ return true
+}
 function tick(now){
+ if(updatePreference()||paused)return
  if(now-last>=15){elapsed+=Math.min(64,now-last)*speed;last=now;draw(elapsed%18000/18000)}
  id=requestAnimationFrame(tick)
 }
@@ -95,9 +103,9 @@ function sync(){
  if(!paused&&visible&&!document.hidden)id=requestAnimationFrame(tick)
 }
 btn.onclick=()=>{paused=!paused;sync()}
-media.onchange=()=>{paused=media.matches||el.dataset.motion==='Off';sync()}
+media.addEventListener('change',updatePreference)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas)
-document.addEventListener('visibilitychange',sync)
+document.addEventListener('visibilitychange',()=>{if(!updatePreference())sync()})
 el.onpointermove=e=>{
  if(e.pointerType!=='mouse'||paused)return
  const rect=canvas.getBoundingClientRect()
