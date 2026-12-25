@@ -61,7 +61,3 @@ nav{gap:6px;flex-wrap:wrap;font-size:12px}
 .venture img{display:block;width:180px;height:90px;object-fit:contain;background:white;border-radius:5px;margin-bottom:22px}
 article figure img{display:block;aspect-ratio:16/9;object-fit:cover;object-position:center}
 .cover:hover img{transform:none}
-.entry small{display:block;margin:0 0 10px}
-.entry small:empty{display:none}
-#contact .actions{flex-wrap:wrap;gap:20px}
-#contact .actions a{overflow-wrap:anywhere;max-width:100%}

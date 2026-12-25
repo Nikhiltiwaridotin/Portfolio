@@ -27,7 +27,20 @@ themeButton.onclick=()=>{
  transition.finished.finally(()=>root.classList.remove('theme-snapshot'))
 }
 
-const backTop=document.querySelector<HTMLAnchorElement>('.backTop')!
+const backTop = document.querySelector<HTMLButtonElement>('.backTop')!
+
+function clearSectionHash() {
+  if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0])
+}
+
+if (location.hash === '#top') clearSectionHash()
+
+backTop.addEventListener('click', () => {
+  clearSectionHash()
+  document.querySelector<HTMLElement>('header .brand')?.focus({ preventScroll: true })
+  window.scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'instant' })
+})
+
 // Keep the control fixed during scroll. Match its resting position to the footer.
 const footer=document.querySelector('footer')!
 const download=footer.querySelector('a[download]')

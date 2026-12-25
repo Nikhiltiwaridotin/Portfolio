@@ -21,7 +21,7 @@ try{if(localStorage.getItem('nt-theme')==='dark')document.documentElement.datase
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:type" content="website"/>
 <meta property="og:image" content={new URL(site.share||"/share.png",Astro.site)}/>
 <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:site.name,url:Astro.site, sameAs:socials.map(x=>x.link),knowsAbout:site.capabilities.map(x=>x.title)}).replaceAll('<','\\u003c')}/>
-</head><body id="top">
+</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/">{site.initials}<span>.</span></a>
 <nav id="primary-nav" aria-label="Main"><a href="/#review">Approach</a><a href="/#work">Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a>{work.some(x=>x.kind==='Insight')&&<a href="/#insights">Insights</a>}{site.resume&&<a href="/resume/">Résumé</a>}</nav>
@@ -38,11 +38,11 @@ try{if(localStorage.getItem('nt-theme')==='dark')document.documentElement.datase
 </svg></button></div></header>
 <main id="main"><slot/></main>
 <footer><div class="credit">Copyright © <time>2026</time> {site.name}<div>{site.location}</div></div><div class="social"><div class="socialLinks">{socials.map(x=><a href={x.link} aria-label={x.title} title={x.title}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}</div>{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div></footer>
-<a class="backTop" href="#top" aria-label="Back to top" hidden>
+<button class="backTop" type="button" aria-label="Back to top" hidden>
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 20V4m-7 7 7-7 7 7"/>
 </svg>
-</a>
+</button>
 <script>
 import './motion'
 </script>
