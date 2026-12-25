@@ -11,7 +11,7 @@ const schema=z.object({
  motion:z.enum(['Standard','Gentle','Off']),photoX:z.number().min(0).max(100),photoPosition:z.number().min(0).max(100),photoZoom:z.number().min(100).max(200),
  logo:image,share:image,location:z.string(),socials:z.object({title:text,link,enabled:z.boolean()}).array(),educationList:block.array(),email:z.string().email().or(z.literal('')),contact:text,
  seoTitle:text,description:text,about:text,
- experience:block.extend({role:z.string(),period:z.string(),link:optional,venture:z.boolean().default(false),caseSlug:z.string().default("")}).array(),capabilities:block.extend({more:z.string()}).array(),skills:z.object({title:text,level:text}).array(),
+ experience:block.extend({role:z.string(),period:z.string(),link:optional,venture:z.boolean().default(false),caseSlug:z.string().default("")}).array(),capabilities:block.extend({more:z.string()}).array(),skills:z.object({title:text,level:z.string().default("")}).array(),
  work:z.object({slug:z.string().max(90).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/,'Use lowercase words separated by hyphens'),
  title:text,featured:z.boolean().default(true),date:z.string().default(''),tools:z.string().default(''),links:z.object({title:text,link}).array().default([]),customKind:z.string().trim().max(60),kind:z.enum(['Case study','Project','Insight','Internship project','Custom']),type:text,intro:text,body:block.array(),link:optional,pdf,image,alt:z.string().trim(),draft:z.literal(false)}).array()
 })

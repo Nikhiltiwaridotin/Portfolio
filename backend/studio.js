@@ -152,15 +152,15 @@ let tabs={
  })
  }],
  Résumé:['Résumé','Upload your own PDF. The preview and download use the same file. Removing the upload hides résumé links.',()=>file(main,data,'resume','Your résumé',true)],
- Experience:['Experience','Add roles and independent initiatives in the order you want them shown.',()=>list(main,data.experience,'experience',()=>({...block(),link:''}),(d,x)=>{sectionFields(d,x);field(d,x,'role','Experience type or role (e.g. Internship)');field(d,x,'period','Dates (optional)');field(d,x,'link','Optional HTTPS link');relatedProject(d,x)})],
- 'About & skills':['About & skills','Use specific examples and honest proficiency levels.',()=>{
+ Experience:['Experience','Add roles and independent initiatives in the order you want them shown.',()=>list(main,data.experience,'experience',()=>({...block(),link:''}),(d,x)=>{field(d,x,'role','Position title');field(d,x,'title','Company or initiative');field(d,x,'text','Responsibilities and work','long');field(d,x,'period','Dates (optional)');field(d,x,'link','Optional HTTPS link');relatedProject(d,x)})],
+ 'About & skills':['About & skills','Describe your capabilities and list the tools you use.',()=>{
  file(main,data,'photo','About portrait')
  list(main,data.educationList,'education',block,sectionFields)
  field(main,data,'about','Biography and approach','long')
  el(main,'h2','Capabilities')
- list(main,data.capabilities,'capability',block,(d,x)=>{sectionFields(d,x);field(d,x,'more','More about this skill (optional)','long')})
+ list(main,data.capabilities,'capability',block,(d,x)=>{sectionFields(d,x)})
  el(main,'h2','Tools')
- list(main,data.skills,'tool',()=>({title:'',level:''}),(d,x)=>{field(d,x,'title','Tool');field(d,x,'level','Proficiency')})
+ list(main,data.skills,'tool',()=>({title:'',level:''}),(d,x)=>{field(d,x,'title','Tool')})
  }],
  'Contact & search':['Contact & search','Only add an email address you want to make public. Visitors can open their email app directly.',()=>{
  el(main,'p','Your public email enables Connect by email. Manage social profiles in Social links. Their icons are built in.')

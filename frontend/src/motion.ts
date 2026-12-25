@@ -1,5 +1,17 @@
-const year = document.querySelector('footer time')
-if (year) year.textContent = String(new Date().getFullYear())
+const themeButton=document.querySelector<HTMLButtonElement>('#theme')!
+const root=document.documentElement
+function refreshTheme(){
+ const dark=root.dataset.theme==='dark'
+ themeButton.setAttribute('aria-pressed',String(dark))
+ themeButton.title=dark?'Switch to light mode':'Switch to dark mode'
+}
+themeButton.onclick=()=>{
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
+ try{localStorage.setItem('nt-theme',root.dataset.theme)}catch{}
+ refreshTheme()
+ document.dispatchEvent(new Event('themechange'))
+}
+refreshTheme()
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 const pointer = matchMedia('(hover: hover) and (pointer: fine)')
