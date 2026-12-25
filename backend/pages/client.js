@@ -39,7 +39,7 @@ function storeDraft(write,value){
   const store=tx.objectStore('workspace')
   const req=write?store.put(value,'draft'):store.get('draft')
   tx.oncomplete=()=>resolve(req.result)
-  tx.onabort=()=>reject(Error('Draft storage unavailable. Export a backup before leaving.'))
+  tx.onabort=()=>reject(Error(tx.error?.name==='QuotaExceededError'?'Browser storage full. Export a backup before leaving.':'Draft storage unavailable. Export a backup before leaving.'))
  })
 }
 async function storage(){
@@ -64,7 +64,8 @@ async function attach(file,pdf){
  if(!file.size||file.size>15*1024*1024)fail('Choose a file below 15 MB.')
  if(pdf){
   if(!(await file.slice(0,5).text()).startsWith('%PDF-')||!(await file.slice(-1024).text()).includes('%%EOF'))fail('Choose a complete PDF.')
-  file=new Blob([file],{type:'application/pdf'})
+  // Snapshot the bytes now so changing or moving the original cannot break the draft.
+  file=new File([await file.arrayBuffer()],file.name||'Résumé.pdf',{type:'application/pdf'})
  }else{
   if(!['image/webp','image/jpeg','image/png'].includes(file.type))fail('Choose a WebP, JPG or PNG image.')
   const img=await createImageBitmap(file)
@@ -88,15 +89,31 @@ async function fileBytes(path){
  return decode((await git('blobs/'+sha)).content)
 }
 async function save(){
- await storeDraft(true,{base,data,uploads})
+ const media=new Map()
+ const referenced=new Set(JSON.stringify(data).match(/\/media\/[a-f0-9-]{36}\.(pdf|webp|png)/g)||[])
+ for(const [path,file] of uploads){
+  if(referenced.has(path))media.set(path,{bytes:await file.arrayBuffer(),type:file.type,name:file.name})
+ }
+ await storeDraft(true,{base,data,uploads:media})
+ draftPending=false
+}
+function loadUploads(saved){
+ for(const [path,item] of saved.uploads){
+  // Older drafts already contain Blobs.
+  const file=item instanceof Blob?item:item.name?new File([item.bytes],item.name,{type:item.type}):new Blob([item.bytes],{type:item.type})
+  uploads.set(path,file)
+ }
 }
 async function prepare(){
  prepared=null
  const {site,used}=prepareData(upgrade(structuredClone(data)))
  for(const path of used)if(!uploads.has(path)&&!tree.has(path.slice(1)))fail('Please reattach '+path)
  const files=await generate(site)
- await save()
  prepared={files,used,source:JSON.stringify(data)}
+ try{await save()}catch{
+  draftPending=true
+  return {warning:'Preview ready · Draft not saved locally. Export a backup before leaving.'}
+ }
 }
 async function publishSite(){
  if(!prepared||prepared.source!==JSON.stringify(data))fail('Prepare your latest changes first.')
@@ -126,7 +143,8 @@ async function publishSite(){
   else tree.set(change.path,change.sha||next.tree.find(x=>x.path===change.path)?.sha)
  }
  prepared=null
- await save().catch(()=>alert('Published successfully. Local draft storage is full. Export a backup.'))
+ draftPending=false
+ await save().catch(()=>alert('Published successfully. Local draft could not be saved. Export a backup.'))
  return base
 }
 function drawNetwork(document){
@@ -207,15 +225,15 @@ async function route(key,body){
  }
 }
 function logout(){
- token='';dirty=false;busy=false;resetMedia();location.reload()
+ token='';dirty=false;draftPending=false;busy=false;resetMedia();location.reload()
 }
-window.pagesStudio={api:route,mediaURL:resolveMedia,preview,download:exportData,logout}
+window.pagesStudio={api:route,mediaURL:resolveMedia,preview,download:exportData,logout,filename:path=>uploads.get(path)?.name}
 $('#preview').onclick=()=>jump('Device preview')
 function resetLock(){
  clearTimeout(lockTimer)
  if(token)lockTimer=setTimeout(async()=>{
   if(busy)return resetLock()
-  if(dirty){try{await save()}catch{token='';alert('Local save failed. Export a backup before closing this tab.');return}}
+  if(dirty||draftPending){try{await save()}catch{token='';alert('Local save failed. Export a backup before closing this tab.');return}}
   logout()
  },1800000)
 }
@@ -249,7 +267,7 @@ $('#login').onsubmit=async event=>{
   const saved=await storeDraft(false)
   if(saved&&saved.base===base){
    data=upgrade(saved.data)
-   for(const [path,file] of saved.uploads)uploads.set(path,file)
+   loadUploads(saved)
   }
   if(saving)await rememberToken(pass)
   $('#login').reset()
@@ -262,7 +280,7 @@ $('#login').onsubmit=async event=>{
    const exportTab=tabs['Export & backup'],render=exportTab[2]
    exportTab[2]=()=>{render();button(main,'Load draft from last sign-in',()=>{
     if(!confirm('Replace the editor with the previous local draft? Review all changes before publishing.'))return
-    resetMedia();data=upgrade(structuredClone(saved.data));for(const [p,f] of saved.uploads)uploads.set(p,f)
+    resetMedia();data=upgrade(structuredClone(saved.data));loadUploads(saved)
     changed();jump('Dashboard')
    })}
   }

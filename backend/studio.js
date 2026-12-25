@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s)
 const mediaURL=path=>window.pagesStudio?.mediaURL(path)??path
 const main=$('section')
-let data,current='Dashboard',dirty=false,busy=false
+let data,current='Dashboard',dirty=false,busy=false,draftPending=false
 function status(message,failed=false){
  $('output').textContent=message
  $('output').classList.toggle('error',failed)
@@ -59,6 +59,15 @@ function file(parent,obj,key,label,pdf=false){
  const input=el(el(box,'label',label+(pdf?' · PDF':' · JPG, PNG or WebP')+' · 15 MB max'),'input')
  input.type='file'
  input.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
+ if(pdf){
+  input.hidden=true
+  input.style.display='none'
+  if(obj[key]){
+   const name=window.pagesStudio?.filename(obj[key])||'Résumé.pdf'
+   el(box,'p','PDF attached · '+name).setAttribute('role','status')
+  }
+  button(box,obj[key]?'Replace PDF':'Choose PDF',()=>input.click())
+ }
  input.onchange=()=>run(async()=>{
  const f=input.files[0]
  if(!f)return
@@ -174,13 +183,15 @@ function draw(){
 }
 for(const key of ['save','prepare'])$('#'+key).onclick=()=>run(async()=>{
  status(key==='save'?'Saving…':'Building preview…')
- await api(key,JSON.stringify(data))
- $('#publish').disabled=key!=='prepare';dirty=false;localStorage.lastSave=new Date().toLocaleString()
+ const result=await api(key,JSON.stringify(data))
+ $('#publish').disabled=key!=='prepare';dirty=false
+ if(!result?.warning)try{localStorage.lastSave=new Date().toLocaleString()}catch{}
  if(key==='prepare'&&window.pagesStudio)jump('Device preview')
  else if(key==='prepare'&&current==='Device preview')draw()
- status(key==='save'?'Draft saved privately':'Preview ready · Review before publishing')
+ if(result?.warning)status(result.warning,true)
+ else status(key==='save'?'Draft saved privately':'Preview ready · Review before publishing')
 })
-window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}}
+window.onbeforeunload=e=>{if(dirty||draftPending||busy){e.preventDefault();e.returnValue=''}}
 if(!$('#login'))run(async()=>{data=await api('load');draw();status('Private workspace')})
 
 $('#publish').onclick=()=>run(async()=>{
@@ -191,7 +202,7 @@ $('#publish').onclick=()=>run(async()=>{
  status('Pushed '+sha.slice(0,7)+' · Pages may take a few minutes')
 })
 $('#logout').onclick=async()=>{
- if(dirty&&!confirm('Discard unsaved edits and sign out?'))return
+ if((dirty||draftPending)&&!confirm('Discard unsaved edits and sign out?'))return
  if(window.pagesStudio)return window.pagesStudio.logout()
  await fetch('/logout',{method:'POST',headers:{'X-Studio':'1'}})
  dirty=false;location.replace('/')
