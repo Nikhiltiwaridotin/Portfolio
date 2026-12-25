@@ -3,6 +3,10 @@ const el=document.querySelector('.ecosystem'),canvas=el.querySelector('canvas'),
 if(!ctx)return
 const btn=el.querySelector('button'),media=matchMedia('(prefers-reduced-motion: reduce)')
 const tau=Math.PI*2, {sin,cos}=Math
+const palette=getComputedStyle(el)
+const tone=name=>palette.getPropertyValue('--'+name).trim()
+const blue=tone('blue'),ink=tone('ink'),paper=tone('paper')
+const rgb=[1,3,5].map(i=>parseInt(blue.slice(i,i+2),16)).join(',')
 const labels=['Strategy','Technology','Performance','Customers','Processes','People']
 const speed=el.dataset.motion==='Gentle'?.5:1
 const points=Array.from({length:500},(_,i)=>{
@@ -36,7 +40,7 @@ function draw(t){
  const k=t*tau
  dx+=(tx-dx)*.06;dy+=(ty-dy)*.06
  ctx.setTransform(2,0,0,2,600,550);ctx.clearRect(-300,-275,600,550)
- const a=k+dx*.19,b=.34+dy*.14+.09*sin(k)
+ const a=k+dx*.32,b=.34+dy*.24+.09*sin(k)
  const sphere=points.map(([x,y,z])=>{
  const u=x*cos(a)-z*sin(a),v=x*sin(a)+z*cos(a)
  const depth=v*cos(b)-y*sin(b),s=164/(1-depth*.14)
@@ -44,41 +48,49 @@ function draw(t){
  })
  for(let i=0;i<3;i++){
  ctx.beginPath();ctx.ellipse(0,0,209+i*12,95+i*24,i*1.05+.14*sin(k),0,tau)
- ctx.strokeStyle='#204bf037';ctx.lineWidth=1;ctx.stroke()
+ ctx.strokeStyle=blue+'37';ctx.lineWidth=1;ctx.stroke()
  }
  const nodes=labels.map((_,i)=>{
  const q=i*tau/6-Math.PI/2+.033*sin(k+i)
- return [cos(q)*194+dx*4,sin(q)*184+dy*4]
+ return [cos(q)*194+dx*9,sin(q)*184+dy*9]
  })
  sphere.forEach((p,i)=>{
  const front=p[2]>0
- for(const j of links[i])line(p,sphere[j],front?'#204bf028':'#204bf010',.75)
- dot(p[0],p[1],1.35+p[2]*.86,front?'#3761e5af':'#809fde60')
+ for(const j of links[i])line(p,sphere[j],front?blue+'28':blue+'10',.75)
+ dot(p[0],p[1],1.35+p[2]*.86,front?blue+'af':blue+'60')
  })
- const blue='#204bf0'
+
  nodes.forEach((p,i)=>{
- line(p,nodes[(i+1)%6],'#204bf044')
+ line(p,nodes[(i+1)%6],blue+'44')
  const focus=(.5+.5*cos(k-i*tau/6))**8
- line(p,[0,0],'rgba(32,75,240,'+(.18+.7*focus)+')',1.1+focus*1.6)
- line(p,nodes[(i+2)%6],'rgba(32,75,240,'+.54*focus+')',1.3)
+ line(p,[0,0],'rgba('+rgb+','+(.18+.7*focus)+')',1.1+focus*1.6)
+ line(p,nodes[(i+2)%6],'rgba('+rgb+','+.54*focus+')',1.3)
  const strength=(.5+.5*cos(k-i*tau/6))**6
  for(let n=0;n<3;n++){
  const f=1-((t*3+n/3+i/6)%1)
- dot(p[0]*f,p[1]*f,2.8,'rgba(25,67,243,'+(.35+.65*strength)*sin(Math.PI*f)+')')
+ dot(p[0]*f,p[1]*f,2.8,'rgba('+rgb+','+(.35+.65*strength)*sin(Math.PI*f)+')')
  }
- dot(...p,13+9*strength,'#204bf01c')
+ dot(...p,13+9*strength,blue+'1c')
  dot(...p,7,'white');dot(...p,5,blue)
  const x=cos(i*tau/6-Math.PI/2)*219,y=sin(i*tau/6-Math.PI/2)*235
  ctx.font='600 '+(canvas.clientWidth<400?21:17)+'px "Manrope Variable",Arial'
  ctx.textBaseline='middle';ctx.textAlign='center'
  const w=ctx.measureText(labels[i]).width+18
- ctx.fillStyle='#f4f6fa';ctx.fillRect(x-w/2,y-14,w,28)
- ctx.fillStyle=strength>.6?blue:'#15265a';ctx.fillText(labels[i],x,y)
+ ctx.fillStyle=paper;ctx.fillRect(x-w/2,y-14,w,28)
+ ctx.fillStyle=strength>.6?blue:ink;ctx.fillText(labels[i],x,y)
  })
 }
-let paused=media.matches||el.dataset.motion==='Off',visible=true,id,last=0,elapsed=0
+let reduced=media.matches,paused=reduced||el.dataset.motion==='Off',visible=true,id,last=0,elapsed=0
+function updatePreference(){
+ if(reduced===media.matches)return false
+ reduced=media.matches
+ paused=reduced||el.dataset.motion==='Off'
+ sync()
+ return true
+}
 function tick(now){
- if(now-last>=32){elapsed+=Math.min(64,now-last)*speed;last=now;draw(elapsed%18000/18000)}
+ if(updatePreference()||paused)return
+ if(now-last>=15){elapsed+=Math.min(64,now-last)*speed;last=now;draw(elapsed%18000/18000)}
  id=requestAnimationFrame(tick)
 }
 function sync(){
@@ -91,14 +103,14 @@ function sync(){
  if(!paused&&visible&&!document.hidden)id=requestAnimationFrame(tick)
 }
 btn.onclick=()=>{paused=!paused;sync()}
-media.onchange=()=>{paused=media.matches||el.dataset.motion==='Off';sync()}
+media.addEventListener('change',updatePreference)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas)
-document.addEventListener('visibilitychange',sync)
-canvas.onpointermove=e=>{
+document.addEventListener('visibilitychange',()=>{if(!updatePreference())sync()})
+el.onpointermove=e=>{
  if(e.pointerType!=='mouse'||paused)return
  const rect=canvas.getBoundingClientRect()
- tx=2*e.offsetX/rect.width-1;ty=2*e.offsetY/rect.height-1
+ tx=2*(e.clientX-rect.left)/rect.width-1;ty=2*(e.clientY-rect.top)/rect.height-1
 }
-canvas.onpointerleave=()=>{tx=ty=0}
+el.onpointerleave=()=>{tx=ty=0}
 document.fonts.ready.then(sync);sync()
 })()
