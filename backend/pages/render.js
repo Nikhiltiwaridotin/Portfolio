@@ -39,7 +39,8 @@ async function generate(site){
  async function page(path,component,props={},scripts=resources.modules.shared){
   const ctx={createAstro:(_,props)=>({props,site:new URL(base),url:new URL(path,base)})}
   const result=await component(ctx,props,{})
-  const html='<!doctype html>\n'+result.html.replace('</body>',()=>scripts+'</body>')
+  const pageHTML=path===''?result.html.replace('</head>',()=>resources.homeStyles+'</head>'):result.html
+  const html='<!doctype html>\n'+pageHTML.replace('</body>',()=>scripts+'</body>')
   files.set(path==='404.html'?path:path+'index.html',html)
   if(path!=='404.html')urls.push(base+path)
  }
