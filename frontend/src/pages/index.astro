@@ -58,8 +58,37 @@ LinkedIn</a>}
 </section>
 <script>
 const options=document.querySelector<HTMLDetailsElement>('.mailOptions')
-if(options) options.ontoggle=()=>{
- if(options.open) options.scrollIntoView({block:'nearest'})
+if(options){
+ const trigger=options.querySelector('summary')!
+ let hovering=false
+ let timer:number
+ trigger.onpointerenter=e=>{
+  if(e.pointerType!=='mouse'||options.open)return
+  hovering=true
+  options.open=true
+ }
+ // A click immediately after hover should leave the choices available.
+ trigger.onclick=e=>{
+  if(hovering&&e.detail>0){e.preventDefault();hovering=false}
+ }
+ options.onpointerenter=()=>clearTimeout(timer)
+ options.onpointerleave=()=>{
+  timer=window.setTimeout(()=>{
+   if(hovering&&!options.matches(':focus-within'))options.open=false
+  },200)
+ }
+ options.onfocusout=()=>requestAnimationFrame(()=>{
+  if(!options.matches(':focus-within, :hover'))options.open=false
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||!options.open)return
+  if(options.matches(':focus-within'))trigger.focus()
+  options.open=false
+ })
+ options.ontoggle=()=>{
+  if(!options.open)hovering=false
+  else options.scrollIntoView({block:'nearest'})
+ }
 }
 const copy=document.querySelector<HTMLButtonElement>('[data-email]')
 if(copy) copy.onclick=async()=>{
