@@ -33,7 +33,7 @@ for(const [name,file] of Object.entries(components)){
 }
 const entry=['backend/pages/render.js','backend/frames.js','backend/panels.js','backend/studio.js','backend/pages/client.js','backend/pages/device.js'].map(read).join('\n')
 const still=read('frontend/public/clarity.js').split('btn.onclick=')[0]+'sync();})()'
-const params={css,homeStyles,styles:read('dist/'+css),clarity:read('frontend/public/clarity.js'),modules}
+const params={css,homeStyles,analytics:read('frontend/src/analytics.js'),styles:read('dist/'+css),clarity:read('frontend/public/clarity.js'),modules}
 await build({stdin:{contents:'const resources='+JSON.stringify(params)+';\n'+entry.replace('/* COMPONENTS */',()=>templates).replace('/* STILL */',()=>still),loader:'ts',resolveDir:process.cwd()},bundle:true,platform:'browser',format:'iife',target:'es2022',minify:true,legalComments:'inline',outfile:dest+'/editor.js'})
 fs.copyFileSync('backend/pages/index.html',dest+'/index.html')
 fs.writeFileSync(dest+'/editor.css',read('backend/studio.css')+'\n'+read('backend/pages/login.css'))

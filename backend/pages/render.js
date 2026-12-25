@@ -30,6 +30,7 @@ function $$addAttribute(value,key){
  return new Markup(' '+key+'="'+escape(value)+'"')
 }
 async function generate(site){
+ const analyticsScript=resources.analytics
  const {work,resume,socials}=site
  const linkedin=socials.find(x=>x.title==='LinkedIn')?.link
  /* COMPONENTS */

@@ -162,7 +162,9 @@ let tabs={
  el(main,'h2','Tools')
  list(main,data.skills,'tool',()=>({title:'',level:''}),(d,x)=>{field(d,x,'title','Tool')})
  }],
+ 'Google tools':['Google tools','Connect Google services without editing code. Only use IDs from your own Google accounts. These values become public when published.',googleTools],
  'Contact & search':['Contact & search','Only add an email address you want to make public. Visitors can open their email app directly.',()=>{
+ button(main,'Set up Google tools',()=>jump('Google tools'))
  el(main,'p','Your public email enables Connect by email. Manage social profiles in Social links. Their icons are built in.')
  for(const [k,label] of Object.entries({contact:'Invitation',email:'Public email · optional',location:'Location',seoTitle:'Browser and search title',description:'Search description'}))field(main,data,k,label,['contact','description'].includes(k)?'long':'text')
  const advanced=el(main,'details');el(advanced,'summary','Optional link preview image');el(advanced,'p','Shown when sharing your website link. Leave empty for the default preview.')
