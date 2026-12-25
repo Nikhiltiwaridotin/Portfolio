@@ -5,8 +5,12 @@ const btn=el.querySelector('button'),media=matchMedia('(prefers-reduced-motion: 
 const tau=Math.PI*2, {sin,cos}=Math
 const palette=getComputedStyle(el)
 const tone=name=>palette.getPropertyValue('--'+name).trim()
-const blue=tone('blue'),ink=tone('ink'),paper=tone('paper')
-const rgb=[1,3,5].map(i=>parseInt(blue.slice(i,i+2),16)).join(',')
+let blue,ink,paper,rgb
+function colors(){
+ blue=tone('blue');ink=tone('ink');paper=tone('paper')
+ rgb=[1,3,5].map(i=>parseInt(blue.slice(i,i+2),16)).join(',')
+}
+colors()
 const labels=['Strategy','Technology','Performance','Customers','Processes','People']
 const speed=el.dataset.motion==='Gentle'?.5:1
 const points=Array.from({length:500},(_,i)=>{
@@ -102,6 +106,7 @@ function sync(){
  last=performance.now();draw(elapsed%18000/18000)
  if(!paused&&visible&&!document.hidden)id=requestAnimationFrame(tick)
 }
+document.addEventListener('themechange',()=>{colors();sync()})
 btn.onclick=()=>{paused=!paused;sync()}
 media.addEventListener('change',updatePreference)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas)
