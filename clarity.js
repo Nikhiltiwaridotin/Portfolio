@@ -80,7 +80,8 @@ function draw(t){
  ctx.font='600 '+(canvas.clientWidth<400?21:17)+'px "Manrope Variable",Arial'
  ctx.textBaseline='middle';ctx.textAlign='center'
  const w=ctx.measureText(labels[i]).width+18
- ctx.fillStyle=paper;ctx.fillRect(x-w/2,y-14,w,28)
+ if(document.documentElement.dataset.theme==='dark')ctx.clearRect(x-w/2,y-14,w,28)
+ else{ctx.fillStyle=paper;ctx.fillRect(x-w/2,y-14,w,28)}
  ctx.fillStyle=strength>.6?blue:ink;ctx.fillText(labels[i],x,y)
  })
 }
