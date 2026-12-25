@@ -142,25 +142,46 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
  .headerActions{gap:8px}
 }
 :root[data-theme=dark]{
- color-scheme:dark;--ink:#eff3ff;--paper:#151e30;--blue:#92b1ff;--inverse:#c3cfe4;
- --divider:#344159;--tint:#4d6491;--muted:#bbc7dc;--action:#315ce4
+ color-scheme:dark;
+ --base:#0d0e11;--paper:#131519;--surface:#1c1f25;--deep:#090a0d;
+ --ink:#f5f5f7;--muted:#b1b5bf;--inverse:#c1c5ce;
+ --divider:#303239;--rim:#41454f;--tint:#4b5c7e;
+ --blue:#81a5ff;--action:#345fee;--action-hover:#4168f0;
 }
-[data-theme=dark] body,[data-theme=dark] .calculator,[data-theme=dark] .skip{background:#0e1523}
-[data-theme=dark] :is(.venture,#contact,footer){background:#090f1b}
-[data-theme=dark] .project:nth-child(2n+1) .cover{background:#203251}
-[data-theme=dark] .intro .actions :is(.glass,.btn){
- --edge:#ffffff15;--shade:#0003;--shadow:#0004;
- background:linear-gradient(#ffffff0a,transparent),#1d2940;color:var(--ink)
+[data-theme=dark] :is(body,.skip){background:var(--base)}
+[data-theme=dark] :is(.venture,#contact,footer){background:var(--deep)}
+[data-theme=dark] :is(.calculator,#motion:hover,.outline){background:var(--surface)}
+[data-theme=dark] :is(#theme,#motion,.outline){box-shadow:inset 0 0 0 1px var(--rim)}
+[data-theme=dark] :is(#theme,#motion){border-color:transparent;color:var(--inverse)}
+[data-theme=dark] :is(#theme,#motion):hover{color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+[data-theme=dark] :is(nav,footer) a{color:var(--inverse)}
+[data-theme=dark] :is(nav,footer,.venture) a:is(:hover,:focus-visible){color:var(--blue)}
+[data-theme=dark] .intro .actions :is(.btn,.glass){
+ --edge:#ffffff20;--shade:#0001;--shadow:#0004;background-image:none
 }
-[data-theme=dark] .intro .actions svg rect{fill:#315ce4!important}
-[data-theme=dark] .intro .actions :is(.glass,.btn):hover{background-color:#263651}
-[data-theme=dark] .outline{background:#24334f}
-[data-theme=dark] header .outline:is(:hover,:focus-visible),[data-theme=dark] .btn,[data-theme=dark] .row:hover b{background:var(--action)}
-[data-theme=dark] .decision{box-shadow:0 0 0 5px #ffffff09,0 5px 28px #0004}
-[data-theme=dark] #motion:hover{background:#24334f}
-[data-theme=dark] .portraitFrame{background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(140deg,var(--blue),var(--divider),var(--tint)) border-box}
-[data-theme=dark] :is(.mailChoices a,.mailChoices button):hover{background:#283956}
-[data-theme=dark] ::selection{background:#afc6ff;color:#0e1523}
+[data-theme=dark] .intro .actions .glass{
+ background:linear-gradient(#ffffff08,transparent),var(--surface);
+ border-color:var(--rim);color:var(--ink)
+}
+[data-theme=dark] .intro .actions .glass:is(:hover,:focus-visible){border-color:var(--blue);background-color:#262a32}
+[data-theme=dark] .intro .actions .glass rect{fill:var(--action)!important}
+[data-theme=dark] .btn,[data-theme=dark] .intro .actions .btn,[data-theme=dark] .row:hover b{
+ background-color:var(--action);color:white;border-color:#ffffff26
+}
+[data-theme=dark] .intro .actions .btn svg{color:inherit}
+[data-theme=dark] .btn:is(:hover,:focus-visible),[data-theme=dark] .intro .actions .btn:is(:hover,:focus-visible),
+[data-theme=dark] header .outline:is(:hover,:focus-visible){
+ background-color:var(--action-hover);color:white;box-shadow:inset 0 0 0 1px #ffffff35,0 5px 18px #345fee30;text-decoration:none
+}
+[data-theme=dark] .decision{box-shadow:0 0 0 5px #81a5ff08,0 0 32px #81a5ff0c}
+[data-theme=dark] .decision:hover{border-color:var(--blue)}
+[data-theme=dark] .project .cover{background:var(--paper);color:var(--blue)}
+[data-theme=dark] .project:nth-child(2n+1) .cover{background:var(--surface);color:var(--inverse)}
+[data-theme=dark] .project small,[data-theme=dark] .steps button:not([aria-pressed=true]) span{color:var(--muted)}
+[data-theme=dark] .steps button:hover{color:var(--ink);text-decoration:none}
+[data-theme=dark] .portraitFrame{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,var(--blue),var(--rim) 52%,var(--tint)) border-box}
+[data-theme=dark] .mailChoices :is(a,button):is(:hover,:focus-visible){background:var(--surface);color:var(--blue)}
+[data-theme=dark] ::selection{background:#b2caff;color:var(--base)}
 
 #primary-nav[hidden],#menu-toggle[hidden]{display:none}
 @media(max-width:1050px){
@@ -177,7 +198,7 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
   position:absolute;inset:100% 0 auto;display:block;max-height:calc(100dvh - 72px);overflow:auto;
   padding:6px var(--pad) 14px;background:white;border-block:var(--line);box-shadow:0 15px 24px #0001
  }
- [data-theme=dark] .headerActions+#primary-nav{background:#0e1523;box-shadow:0 15px 24px #0004}
+ [data-theme=dark] .headerActions+#primary-nav{background:var(--base);box-shadow:0 15px 24px #0004}
  .headerActions+#primary-nav a{display:block;text-align:left;padding:13px 4px;font-size:16px;background:none;outline-offset:-3px}
  .headerActions+#primary-nav a+a{border-top:var(--line)}
  .headerActions+#primary-nav a:is(:hover,:focus-visible,:active){color:var(--blue)}
