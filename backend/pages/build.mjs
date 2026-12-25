@@ -28,7 +28,7 @@ for(const [name,file] of Object.entries(components)){
  const id=part.match(/^const (\$\$\w+)/)[1]
  templates+=part.replace(/data-astro-cid-\w+/g,scope)+'\nconst '+name+'='+id+'\n'
 }
-const entry=['backend/pages/render.js','backend/frames.js','backend/panels.js','backend/studio.js','backend/pages/client.js'].map(read).join('\n')
+const entry=['backend/pages/render.js','backend/frames.js','backend/panels.js','backend/studio.js','backend/pages/client.js','backend/pages/device.js'].map(read).join('\n')
 const still=read('frontend/public/clarity.js').split('btn.onclick=')[0]+'sync();})()'
 const params={css,styles:read('dist/'+css),clarity:read('frontend/public/clarity.js'),modules}
 await build({stdin:{contents:'const resources='+JSON.stringify(params)+';\n'+entry.replace('/* COMPONENTS */',()=>templates).replace('/* STILL */',()=>still),loader:'ts',resolveDir:process.cwd()},bundle:true,platform:'browser',format:'iife',target:'es2022',minify:true,legalComments:'inline',outfile:dest+'/editor.js'})

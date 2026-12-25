@@ -222,30 +222,38 @@ function resetLock(){
 for(const event of ['pointerdown','keydown','input'])document.addEventListener(event,resetLock)
 $('#login').onsubmit=async event=>{
  event.preventDefault()
- if(busy)return
+ if(busy||!db)return
+ const saving=!unlocking&&$('#remember').checked
+ const pass=unlocking?$('#password').value:$('#newPass').value
  const field=$('#token')
  const input=field.value.trim()
- field.value=''
  const msg=$('#message')
- if(!input.startsWith('github_pat_')){msg.textContent='Use a fine-grained GitHub token, not your GitHub password.';return}
- busy=true;$('#login button').disabled=true
- token=input
- msg.textContent='Checking GitHub access…'
+ if(saving&&(pass.length<14||!pass.trim()||pass.trim().startsWith('github_pat_'))){
+  msg.textContent='Choose a separate Studio password of at least 14 characters.';return
+ }
+ if(saving&&pass!==$('#confirmPass').value){msg.textContent='Studio passwords do not match.';return}
+ if(!unlocking&&!input.startsWith('github_pat_')){msg.textContent='Use a fine-grained GitHub token, not your GitHub password.';return}
+ busy=true;$('#login').inert=true;$('#enter').disabled=true
+ field.value=$('#password').value=''
+ msg.textContent=unlocking?'Unlocking Studio…':'Checking GitHub access…'
  try{
   if(window.top!==window.self)fail('Open Studio in its own tab.')
+  token=unlocking?await openToken(pass):input
   if((await github('/user')).id!==122506536)fail('Sign in with the portfolio owner account.')
   if(!(await github(repository)).permissions?.push)fail('This account cannot edit Portfolio.')
   base=await head()
   const listing=await git('trees/'+base+'?recursive=1')
   if(listing.truncated)fail('Repository listing incomplete.')
   tree=indexTree(listing)
-  db=await storage()
   data=await readContent()
   const saved=await storeDraft(false)
   if(saved&&saved.base===base){
    data=upgrade(saved.data)
    for(const [path,file] of saved.uploads)uploads.set(path,file)
   }
+  if(saving)await rememberToken(pass)
+  $('#login').reset()
+  $('#logout').textContent=unlocking||saving?'Lock Studio':'Sign out'
   $('#login').hidden=true;$('header').hidden=false;main.hidden=false
   document.body.classList.remove('locked')
   draw()
@@ -260,5 +268,5 @@ $('#login').onsubmit=async event=>{
   }
   resetLock()
  }catch(e){token='';msg.textContent=e.message}
- finally{busy=false;$('#login button').disabled=false}
+ finally{busy=false;$('#login').inert=false;$('#enter').disabled=false}
 }

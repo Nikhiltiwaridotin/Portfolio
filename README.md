@@ -1,6 +1,6 @@
 # Portfolio Studio
 
-Open https://nikhiltiwari.in/studio/ on a trusted device. The editor runs in your browser, without a Codespace. Use a fine-grained GitHub token limited to the Portfolio repository and Contents read/write. Keep it in a password manager. Never commit it. Sign out when finished.
+Open https://nikhiltiwari.in/studio/ on a trusted device. The editor runs in your browser, without a Codespace. Use a fine-grained GitHub token limited to the Portfolio repository and Contents read/write. Keep it in a password manager. Never commit it. Choose Remember this device on each trusted browser to encrypt the token locally with a Studio password of at least 14 characters. Lock Studio when finished. Use Forgot password or changed token to replace a saved login. Forget this device removes the login and keeps drafts. Without Remember, reload or sign out to clear access.
 
 Save draft stores work in IndexedDB on this device. Clearing browser storage removes local drafts. Export & backup transfers drafts and media between devices. Use the old private workspace only to retrieve an earlier backup. Do not publish from that workspace.
 
