@@ -149,7 +149,21 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
  --blue:#81a5ff;--action:#345fee;--action-hover:#4168f0;
 }
 [data-theme=dark] :is(body,.skip){background:var(--base)}
-[data-theme=dark] :is(.venture,#contact,footer){background:var(--deep)}
+/* Neutral reflections leave the original graphite palette visible underneath. */
+[data-theme=dark] body{isolation:isolate}
+[data-theme=dark] body::before{
+ content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(118deg,#ffffff08,transparent 38%,#ffffff04 65%,transparent 94%)
+}
+[data-theme=dark] .hero{
+ background:linear-gradient(125deg,#ffffff08,transparent 40%,#ffffff04 68%,transparent),var(--paper);
+ box-shadow:inset 0 1px #ffffff08,inset 0 -1px #ffffff0a
+}
+[data-theme=dark] header{
+ background:linear-gradient(105deg,#ffffff05,transparent 65%),#0d0e11db;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+[data-theme=dark] :is(.venture,#contact,footer){background:linear-gradient(115deg,#ffffff06,transparent 65%),var(--deep)}
 [data-theme=dark] :is(.calculator,#motion:hover,.outline){background:var(--surface)}
 [data-theme=dark] :is(#theme,#motion,.outline){box-shadow:inset 0 0 0 1px var(--rim)}
 [data-theme=dark] :is(#theme,#motion){border-color:transparent;color:var(--inverse)}
@@ -173,7 +187,7 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
 [data-theme=dark] header .outline:is(:hover,:focus-visible){
  background-color:var(--action-hover);color:white;box-shadow:inset 0 0 0 1px #ffffff35,0 5px 18px #345fee30;text-decoration:none
 }
-[data-theme=dark] .decision{box-shadow:0 0 0 5px #81a5ff08,0 0 32px #81a5ff0c}
+[data-theme=dark] .decision{background:linear-gradient(145deg,#ffffff0a,transparent 60%),var(--paper);box-shadow:inset 0 1px #ffffff12,0 0 0 5px #81a5ff08,0 0 32px #81a5ff0c}
 [data-theme=dark] .decision:hover{border-color:var(--blue)}
 [data-theme=dark] .project .cover{background:var(--paper);color:var(--blue)}
 [data-theme=dark] .project:nth-child(2n+1) .cover{background:var(--surface);color:var(--inverse)}
@@ -212,4 +226,16 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
  #menu-toggle path{transition:transform .18s,opacity .15s}
  .headerActions+#primary-nav:not([hidden]){animation:nav-open .16s ease-out}
  @keyframes nav-open{from{opacity:0;transform:translateY(-5px)}}
+}
+
+/* Use one composited fade so canvas, foreground and glass change together. */
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+ ::view-transition-old(root){animation:none}
+ ::view-transition-new(root){animation:palette-in 440ms cubic-bezier(.42,0,.25,1)}
+ @keyframes palette-in{from{opacity:0}to{opacity:1}}
+ html.theme-snapshot *{transition:none!important}
+ html.theme-fade :is(body,header,footer,main,section,.hero,.walk,.decision,h1,h2,h3,p,span,em,a,button,small,li){
+  transition:color .38s ease,background-color .38s ease,border-color .38s ease,box-shadow .38s ease
+ }
 }

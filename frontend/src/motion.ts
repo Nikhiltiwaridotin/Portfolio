@@ -5,13 +5,27 @@ function refreshTheme(){
  themeButton.setAttribute('aria-pressed',String(dark))
  themeButton.title=dark?'Switch to light mode':'Switch to dark mode'
 }
-themeButton.onclick=()=>{
+function switchPalette(){
  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
  try{localStorage.setItem('nt-theme',root.dataset.theme)}catch{}
  refreshTheme()
  document.dispatchEvent(new Event('themechange'))
 }
 refreshTheme()
+let fadeTimer:number
+themeButton.onclick=()=>{
+ if(!motion.matches){switchPalette();return}
+ if(!document.startViewTransition){
+  clearTimeout(fadeTimer)
+  root.classList.add('theme-fade')
+  switchPalette()
+  fadeTimer=window.setTimeout(()=>root.classList.remove('theme-fade'),420)
+  return
+ }
+ root.classList.add('theme-snapshot')
+ const transition=document.startViewTransition(switchPalette)
+ transition.finished.finally(()=>root.classList.remove('theme-snapshot'))
+}
 
 const menuButton=document.querySelector<HTMLButtonElement>('#menu-toggle')!
 const navigation=document.querySelector<HTMLElement>('#primary-nav')!
