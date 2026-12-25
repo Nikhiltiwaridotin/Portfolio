@@ -72,4 +72,10 @@ label[hidden]{display:none}
 iframe{background:white;width:100%;margin-top:20px}
 button:disabled{opacity:.5;cursor:default}
 .locked nav{display:none}
+#login fieldset{padding:0;border:0;margin:0;min-width:0}
+#login .remember{display:flex;align-items:center;min-height:40px;margin:4px 0 16px}
+#login #recovery{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#login #recovery button{padding:10px 0;background:none;color:#204bf0;border:0;border-radius:0}
+#login #recovery button:hover{text-decoration:underline}
+#login #forget{color:#506372}
 @media(max-width:680px){header{position:static}#login{margin-top:32px}}
