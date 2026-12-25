@@ -96,6 +96,7 @@ header .outline:is(:hover,:focus-visible){background:var(--blue);color:white;tex
 footer{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;color:var(--inverse);font-size:14px}
 footer>a{justify-self:end}
 footer .social{justify-content:center;align-items:center}
+.socialLinks{display:contents}
 #contact .glass{background:#ffffff0f;border-color:#ffffff42;padding:9px 14px}
 #contact .glass:hover{background:#ffffff25}
 @media(max-width:1100px){
@@ -104,8 +105,26 @@ footer .social{justify-content:center;align-items:center}
  footer a:first-child{margin-left:0}
 }
 @media(max-width:760px){
- footer .social{display:grid;grid-template-columns:auto auto;gap:12px 25px}
- footer .social a{justify-content:center;min-height:40px}
+ footer{
+  flex-flow:row wrap;gap:4px clamp(16px,7vw,38px);padding-block:20px calc(24px + env(safe-area-inset-bottom));
+  font-size:clamp(13px,3.6vw,15px)
+ }
+ footer .social{display:contents}
+ footer .socialLinks{
+  display:flex;flex:0 0 100%;justify-content:center;align-items:center;flex-wrap:wrap;
+  gap:4px clamp(10px,4vw,24px);order:-1
+ }
+ footer .socialLinks:empty{display:none}
+ footer a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ footer .socialLinks a:has(svg){width:44px;gap:0;font-size:0;border-radius:50%;background-image:none}
+ footer .socialLinks svg{width:20px;height:20px}
+ footer .socialLinks a:has(svg):is(:hover,:active,:focus-visible){background:#ffffff12}
+ footer .credit{
+  flex:0 0 100%;order:1;margin-top:8px;border-top:1px solid #ffffff24;padding-top:18px;
+  font-size:13px;font-weight:550
+ }
+ footer .credit div{margin-top:3px;font-size:12px}
+
  .entry,.withPortrait{display:block}
  .role{display:block}
  .role span{display:block;font-size:18px;margin:9px 0;padding:0;border:0}

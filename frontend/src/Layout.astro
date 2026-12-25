@@ -37,7 +37,7 @@ try{if(localStorage.getItem('nt-theme')==='dark')document.documentElement.datase
 <path d="M3 5.5h18"/><path d="M3 12h18"/><path d="M3 18.5h18"/>
 </svg></button></div></header>
 <main id="main"><slot/></main>
-<footer><div class="credit">Copyright © <time>2026</time> {site.name}<div>{site.location}</div></div><div class="social">{socials.map(x=><a href={x.link}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div><a href="#top">Back to top ↑</a></footer>
+<footer><div class="credit">Copyright © <time>2026</time> {site.name}<div>{site.location}</div></div><div class="social"><div class="socialLinks">{socials.map(x=><a href={x.link} aria-label={x.title} title={x.title}>{icons[x.title]&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[x.title]}/></svg>}{x.title} ↗</a>)}</div>{site.resume&&<a href={site.resume} download>Download résumé ↓</a>}</div><a href="#top">Back to top ↑</a></footer>
 <script>
 import './motion'
 </script>
